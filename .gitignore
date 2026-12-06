@@ -1,0 +1,26 @@
+# Secrets and local environment
+.env*
+!.env.example
+*.jks
+*.keystore
+
+# Flutter / Dart
+**/build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+
+# JavaScript / Next.js
+node_modules/
+.next/
+out/
+
+# Local tooling and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
