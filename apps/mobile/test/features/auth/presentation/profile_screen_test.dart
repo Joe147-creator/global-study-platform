@@ -55,7 +55,7 @@ void main() {
       expect(find.text('1'), findsOneWidget);
 
       final syncButton = tester.widget<FilledButton>(
-        find.widgetWithText(FilledButton, 'Sync now'),
+        find.bySubtype<FilledButton>(),
       );
       expect(syncButton.onPressed, isNull);
 

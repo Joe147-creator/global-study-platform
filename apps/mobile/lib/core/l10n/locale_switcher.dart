@@ -23,8 +23,14 @@ class LocaleSwitcher extends ConsumerWidget {
           }
         },
         items: const [
-          DropdownMenuItem(value: Locale('en'), child: Text('English')),
-          DropdownMenuItem(value: Locale('sw'), child: Text('Kiswahili')),
+          DropdownMenuItem(
+            value: Locale('en'),
+            child: Text('English'),
+          ),
+          DropdownMenuItem(
+            value: Locale('sw'),
+            child: Text('Kiswahili'),
+          ),
         ],
       ),
     );
