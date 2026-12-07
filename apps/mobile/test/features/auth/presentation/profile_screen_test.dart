@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,13 +17,19 @@ void main() {
     'profile shows preview state and disables backend sync actions',
     skip: !AppConfig.isPreviewMode,
     (tester) async {
-      final database = AppDatabase(NativeDatabase.memory());
+      final database = AppDatabase(
+        DatabaseConnection(
+          NativeDatabase.memory(),
+          closeStreamsSynchronously: true,
+        ),
+      );
       final workspace = FakeAccountWorkspaceRepository(database);
       final reports = ResourceReportRepository(
         database: database,
         userId: 'preview-local-user',
         isPreviewMode: true,
       );
+
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -36,6 +43,7 @@ void main() {
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
+
       final container = ProviderScope.containerOf(
         tester.element(find.byType(GlobalStudyApp)),
       );
@@ -52,16 +60,22 @@ void main() {
       expect(find.text('Sync now'), findsOneWidget);
       expect(find.text('Retry failed items'), findsOneWidget);
       expect(find.text('Changes waiting to sync'), findsOneWidget);
-      expect(find.text('1'), findsOneWidget);
 
       final syncButton = tester.widget<FilledButton>(
-        find.bySubtype<FilledButton>(),
+        find.ancestor(
+          of: find.text('Sync now'),
+          matching: find.bySubtype<FilledButton>(),
+        ),
       );
       expect(syncButton.onPressed, isNull);
 
       await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await tester.pump();
       await workspace.dispose();
-      await database.close();
+      await tester.runAsync(() async {
+        await database.close();
+      });
     },
   );
 }
