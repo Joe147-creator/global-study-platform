@@ -109,24 +109,33 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     _QuickActionCard(
                       icon: Icons.menu_book_rounded,
-                      title: strings.discoverMaterials,
-                      subtitle: strings.comingSoon,
-                      onTap: () => showDialog<void>(
-                        context: context,
-                        builder: (context) => AlertDialog(
-                          title: Text(strings.discoverMaterials),
-                          content: Text(strings.comingSoon),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context),
-                              child: Text(
-                                MaterialLocalizations.of(context)
-                                    .closeButtonLabel,
-                              ),
-                            ),
-                          ],
-                        ),
+                      title: strings.explore,
+                      subtitle: strings.discoverMaterials,
+                      onTap: () => context.go('/explore'),
+                    ),
+                    if (const {
+                      'contributor',
+                      'educator',
+                      'moderator',
+                      'admin',
+                    }.contains(user.role))
+                      _QuickActionCard(
+                        icon: Icons.file_upload_outlined,
+                        title: strings.upload,
+                        subtitle: strings.uploadTitle,
+                        onTap: () => context.go('/upload'),
                       ),
+                    _QuickActionCard(
+                      icon: Icons.bookmarks_outlined,
+                      title: strings.myLibrary,
+                      subtitle: strings.myDownloads,
+                      onTap: () => context.go('/my-library'),
+                    ),
+                    _QuickActionCard(
+                      icon: Icons.download_outlined,
+                      title: strings.downloads,
+                      subtitle: strings.offlineReady,
+                      onTap: () => context.go('/downloads'),
                     ),
                   ],
                 ),

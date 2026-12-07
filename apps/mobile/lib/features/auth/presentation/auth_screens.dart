@@ -375,7 +375,13 @@ class _AuthScaffold extends StatelessWidget {
       appBar: AppBar(
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => context.pop(),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/onboarding');
+            }
+          },
           icon: const Icon(Icons.arrow_back_rounded),
         ),
       ),

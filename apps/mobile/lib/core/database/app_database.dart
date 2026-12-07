@@ -37,12 +37,39 @@ class SyncOperations extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [CachedResources, SyncOperations])
+@DataClassName('DownloadedResourceRow')
+class DownloadedResources extends Table {
+  TextColumn get fileId => text()();
+  TextColumn get resourceId => text()();
+  TextColumn get title => text()();
+  TextColumn get description => text().withDefault(const Constant(''))();
+  TextColumn get filePath => text()();
+  TextColumn get fileFormat => text()();
+  TextColumn get sha256Hash => text()();
+  IntColumn get sizeBytes => integer()();
+  DateTimeColumn get downloadedAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {fileId};
+}
+
+@DriftDatabase(
+  tables: [CachedResources, SyncOperations, DownloadedResources],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2) {
+        await migrator.createTable(downloadedResources);
+      }
+    },
+  );
 
   static Future<AppDatabase> open() async {
     final directory = await getApplicationSupportDirectory();

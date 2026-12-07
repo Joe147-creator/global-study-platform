@@ -17,6 +17,20 @@ See [docs/architecture.md](docs/architecture.md) for the system design and
 
 ## Development status
 
-Phase 0 establishes the repository structure, security invariants, and initial
-database schema. Application code and deployment configuration will be added in
-subsequent phases.
+Phase 0 and Phase 1 foundations are in place. Phase 2 adds the public library,
+contributor upload flow, private R2 signed-URL workflow, asynchronous
+validation contract, and offline download registration.
+
+The Flutter app reads configuration from compile-time defines; `.env.example`
+is a reference template, not an automatically loaded file:
+
+```powershell
+cd apps/mobile
+flutter run --dart-define=SUPABASE_URL=https://your-project.supabase.co `
+  --dart-define=SUPABASE_ANON_KEY=your-public-anon-key `
+  --dart-define=STORAGE_WORKER_URL=https://storage.example.org
+```
+
+Never put Supabase service-role, R2, validation-service, or AI provider secrets
+in the mobile app. The Worker deployment needs its own secret bindings and a
+deployed validation service; see [backend/workers/README.md](backend/workers/README.md).

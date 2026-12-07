@@ -40,6 +40,13 @@ credentials remain server-side.
   resource/file record; issue short-lived, operation-scoped signed URLs; avoid
   shared caching of private responses; keep public delivery restricted to
   approved published content; and do not treat an object key as a capability.
+- The storage Worker verifies Supabase identity and retrieves the trusted
+  profile role before upload, retry, withdrawal, or private download. Public
+  download access is limited to published, approved, unflagged resources with
+  approved public files. Private access requires the owner or a moderator/admin.
+  The Worker issues five-minute operation-scoped R2 URLs only after
+  authorization; the bucket remains private. A signed URL cannot be revoked
+  before expiry, so keep its lifetime short and never log or cache it.
 - **Verification:** test expired URLs, key substitution, visibility changes,
   unauthorized user downloads, and cache behavior.
 
@@ -51,8 +58,30 @@ credentials remain server-side.
   magic bytes and MIME/format agreement server-side; malware-scan in
   quarantine; compute and persist a digest; rate-limit uploads; and publish only
   after validation and moderation succeed.
+- The Phase 2 upload flow accepts PDF, JPEG, and PNG and presigns an upload URL
+  for the declared MIME type and requested size, with a 20 MiB cap. Completion
+  checks the actual stored size and signature against the MIME declaration
+  before queueing validation. Filenames/extensions are display metadata only.
+  Queue consumers send the object to a separately deployed validation service
+  for malware scanning, PDF extraction, preview generation, SHA-256 hashing,
+  and resource-intensive duplicate analysis. A clean scan marks a file
+  validated; it does not automatically approve or publish it.
 - **Verification:** test mismatched extension/MIME/signature, oversized and
   truncated payloads, duplicate digests, scanner failures, and retry behavior.
+
+## Public search and download activity
+
+- **Threats:** search views accidentally expose private or flagged resource
+  metadata; popularity counts expose identifiable download history or imply
+  academic quality.
+- **Controls:** the public library view projects only published, approved,
+  unflagged public metadata. Download rows are private to the downloader and
+  moderators; the public view exposes only aggregate counts for approved public
+  files. Label counts as popularity/activity and never as an academic quality
+  score.
+- **Verification:** exercise the view as `anon` and `authenticated` users with
+  private, pending, flagged, and approved-public fixtures; ensure download
+  identities are not selectable by anonymous clients.
 
 ## AI privacy and consent
 

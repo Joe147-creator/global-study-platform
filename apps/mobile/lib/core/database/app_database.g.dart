@@ -1089,6 +1089,581 @@ class SyncOperationsCompanion extends UpdateCompanion<SyncOperationRow> {
   }
 }
 
+class $DownloadedResourcesTable extends DownloadedResources
+    with TableInfo<$DownloadedResourcesTable, DownloadedResourceRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DownloadedResourcesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _fileIdMeta = const VerificationMeta('fileId');
+  @override
+  late final GeneratedColumn<String> fileId = GeneratedColumn<String>(
+    'file_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resourceIdMeta = const VerificationMeta(
+    'resourceId',
+  );
+  @override
+  late final GeneratedColumn<String> resourceId = GeneratedColumn<String>(
+    'resource_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _filePathMeta = const VerificationMeta(
+    'filePath',
+  );
+  @override
+  late final GeneratedColumn<String> filePath = GeneratedColumn<String>(
+    'file_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fileFormatMeta = const VerificationMeta(
+    'fileFormat',
+  );
+  @override
+  late final GeneratedColumn<String> fileFormat = GeneratedColumn<String>(
+    'file_format',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sha256HashMeta = const VerificationMeta(
+    'sha256Hash',
+  );
+  @override
+  late final GeneratedColumn<String> sha256Hash = GeneratedColumn<String>(
+    'sha256_hash',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sizeBytesMeta = const VerificationMeta(
+    'sizeBytes',
+  );
+  @override
+  late final GeneratedColumn<int> sizeBytes = GeneratedColumn<int>(
+    'size_bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _downloadedAtMeta = const VerificationMeta(
+    'downloadedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> downloadedAt = GeneratedColumn<DateTime>(
+    'downloaded_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    fileId,
+    resourceId,
+    title,
+    description,
+    filePath,
+    fileFormat,
+    sha256Hash,
+    sizeBytes,
+    downloadedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'downloaded_resources';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DownloadedResourceRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('file_id')) {
+      context.handle(
+        _fileIdMeta,
+        fileId.isAcceptableOrUnknown(data['file_id']!, _fileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileIdMeta);
+    }
+    if (data.containsKey('resource_id')) {
+      context.handle(
+        _resourceIdMeta,
+        resourceId.isAcceptableOrUnknown(data['resource_id']!, _resourceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_resourceIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('file_path')) {
+      context.handle(
+        _filePathMeta,
+        filePath.isAcceptableOrUnknown(data['file_path']!, _filePathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_filePathMeta);
+    }
+    if (data.containsKey('file_format')) {
+      context.handle(
+        _fileFormatMeta,
+        fileFormat.isAcceptableOrUnknown(data['file_format']!, _fileFormatMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileFormatMeta);
+    }
+    if (data.containsKey('sha256_hash')) {
+      context.handle(
+        _sha256HashMeta,
+        sha256Hash.isAcceptableOrUnknown(data['sha256_hash']!, _sha256HashMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sha256HashMeta);
+    }
+    if (data.containsKey('size_bytes')) {
+      context.handle(
+        _sizeBytesMeta,
+        sizeBytes.isAcceptableOrUnknown(data['size_bytes']!, _sizeBytesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sizeBytesMeta);
+    }
+    if (data.containsKey('downloaded_at')) {
+      context.handle(
+        _downloadedAtMeta,
+        downloadedAt.isAcceptableOrUnknown(
+          data['downloaded_at']!,
+          _downloadedAtMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {fileId};
+  @override
+  DownloadedResourceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DownloadedResourceRow(
+      fileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_id'],
+      )!,
+      resourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}resource_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      )!,
+      filePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_path'],
+      )!,
+      fileFormat: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_format'],
+      )!,
+      sha256Hash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sha256_hash'],
+      )!,
+      sizeBytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}size_bytes'],
+      )!,
+      downloadedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}downloaded_at'],
+      )!,
+    );
+  }
+
+  @override
+  $DownloadedResourcesTable createAlias(String alias) {
+    return $DownloadedResourcesTable(attachedDatabase, alias);
+  }
+}
+
+class DownloadedResourceRow extends DataClass
+    implements Insertable<DownloadedResourceRow> {
+  final String fileId;
+  final String resourceId;
+  final String title;
+  final String description;
+  final String filePath;
+  final String fileFormat;
+  final String sha256Hash;
+  final int sizeBytes;
+  final DateTime downloadedAt;
+  const DownloadedResourceRow({
+    required this.fileId,
+    required this.resourceId,
+    required this.title,
+    required this.description,
+    required this.filePath,
+    required this.fileFormat,
+    required this.sha256Hash,
+    required this.sizeBytes,
+    required this.downloadedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['file_id'] = Variable<String>(fileId);
+    map['resource_id'] = Variable<String>(resourceId);
+    map['title'] = Variable<String>(title);
+    map['description'] = Variable<String>(description);
+    map['file_path'] = Variable<String>(filePath);
+    map['file_format'] = Variable<String>(fileFormat);
+    map['sha256_hash'] = Variable<String>(sha256Hash);
+    map['size_bytes'] = Variable<int>(sizeBytes);
+    map['downloaded_at'] = Variable<DateTime>(downloadedAt);
+    return map;
+  }
+
+  DownloadedResourcesCompanion toCompanion(bool nullToAbsent) {
+    return DownloadedResourcesCompanion(
+      fileId: Value(fileId),
+      resourceId: Value(resourceId),
+      title: Value(title),
+      description: Value(description),
+      filePath: Value(filePath),
+      fileFormat: Value(fileFormat),
+      sha256Hash: Value(sha256Hash),
+      sizeBytes: Value(sizeBytes),
+      downloadedAt: Value(downloadedAt),
+    );
+  }
+
+  factory DownloadedResourceRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DownloadedResourceRow(
+      fileId: serializer.fromJson<String>(json['fileId']),
+      resourceId: serializer.fromJson<String>(json['resourceId']),
+      title: serializer.fromJson<String>(json['title']),
+      description: serializer.fromJson<String>(json['description']),
+      filePath: serializer.fromJson<String>(json['filePath']),
+      fileFormat: serializer.fromJson<String>(json['fileFormat']),
+      sha256Hash: serializer.fromJson<String>(json['sha256Hash']),
+      sizeBytes: serializer.fromJson<int>(json['sizeBytes']),
+      downloadedAt: serializer.fromJson<DateTime>(json['downloadedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'fileId': serializer.toJson<String>(fileId),
+      'resourceId': serializer.toJson<String>(resourceId),
+      'title': serializer.toJson<String>(title),
+      'description': serializer.toJson<String>(description),
+      'filePath': serializer.toJson<String>(filePath),
+      'fileFormat': serializer.toJson<String>(fileFormat),
+      'sha256Hash': serializer.toJson<String>(sha256Hash),
+      'sizeBytes': serializer.toJson<int>(sizeBytes),
+      'downloadedAt': serializer.toJson<DateTime>(downloadedAt),
+    };
+  }
+
+  DownloadedResourceRow copyWith({
+    String? fileId,
+    String? resourceId,
+    String? title,
+    String? description,
+    String? filePath,
+    String? fileFormat,
+    String? sha256Hash,
+    int? sizeBytes,
+    DateTime? downloadedAt,
+  }) => DownloadedResourceRow(
+    fileId: fileId ?? this.fileId,
+    resourceId: resourceId ?? this.resourceId,
+    title: title ?? this.title,
+    description: description ?? this.description,
+    filePath: filePath ?? this.filePath,
+    fileFormat: fileFormat ?? this.fileFormat,
+    sha256Hash: sha256Hash ?? this.sha256Hash,
+    sizeBytes: sizeBytes ?? this.sizeBytes,
+    downloadedAt: downloadedAt ?? this.downloadedAt,
+  );
+  DownloadedResourceRow copyWithCompanion(DownloadedResourcesCompanion data) {
+    return DownloadedResourceRow(
+      fileId: data.fileId.present ? data.fileId.value : this.fileId,
+      resourceId: data.resourceId.present
+          ? data.resourceId.value
+          : this.resourceId,
+      title: data.title.present ? data.title.value : this.title,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      filePath: data.filePath.present ? data.filePath.value : this.filePath,
+      fileFormat: data.fileFormat.present
+          ? data.fileFormat.value
+          : this.fileFormat,
+      sha256Hash: data.sha256Hash.present
+          ? data.sha256Hash.value
+          : this.sha256Hash,
+      sizeBytes: data.sizeBytes.present ? data.sizeBytes.value : this.sizeBytes,
+      downloadedAt: data.downloadedAt.present
+          ? data.downloadedAt.value
+          : this.downloadedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DownloadedResourceRow(')
+          ..write('fileId: $fileId, ')
+          ..write('resourceId: $resourceId, ')
+          ..write('title: $title, ')
+          ..write('description: $description, ')
+          ..write('filePath: $filePath, ')
+          ..write('fileFormat: $fileFormat, ')
+          ..write('sha256Hash: $sha256Hash, ')
+          ..write('sizeBytes: $sizeBytes, ')
+          ..write('downloadedAt: $downloadedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    fileId,
+    resourceId,
+    title,
+    description,
+    filePath,
+    fileFormat,
+    sha256Hash,
+    sizeBytes,
+    downloadedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DownloadedResourceRow &&
+          other.fileId == this.fileId &&
+          other.resourceId == this.resourceId &&
+          other.title == this.title &&
+          other.description == this.description &&
+          other.filePath == this.filePath &&
+          other.fileFormat == this.fileFormat &&
+          other.sha256Hash == this.sha256Hash &&
+          other.sizeBytes == this.sizeBytes &&
+          other.downloadedAt == this.downloadedAt);
+}
+
+class DownloadedResourcesCompanion
+    extends UpdateCompanion<DownloadedResourceRow> {
+  final Value<String> fileId;
+  final Value<String> resourceId;
+  final Value<String> title;
+  final Value<String> description;
+  final Value<String> filePath;
+  final Value<String> fileFormat;
+  final Value<String> sha256Hash;
+  final Value<int> sizeBytes;
+  final Value<DateTime> downloadedAt;
+  final Value<int> rowid;
+  const DownloadedResourcesCompanion({
+    this.fileId = const Value.absent(),
+    this.resourceId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.description = const Value.absent(),
+    this.filePath = const Value.absent(),
+    this.fileFormat = const Value.absent(),
+    this.sha256Hash = const Value.absent(),
+    this.sizeBytes = const Value.absent(),
+    this.downloadedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DownloadedResourcesCompanion.insert({
+    required String fileId,
+    required String resourceId,
+    required String title,
+    this.description = const Value.absent(),
+    required String filePath,
+    required String fileFormat,
+    required String sha256Hash,
+    required int sizeBytes,
+    this.downloadedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : fileId = Value(fileId),
+       resourceId = Value(resourceId),
+       title = Value(title),
+       filePath = Value(filePath),
+       fileFormat = Value(fileFormat),
+       sha256Hash = Value(sha256Hash),
+       sizeBytes = Value(sizeBytes);
+  static Insertable<DownloadedResourceRow> custom({
+    Expression<String>? fileId,
+    Expression<String>? resourceId,
+    Expression<String>? title,
+    Expression<String>? description,
+    Expression<String>? filePath,
+    Expression<String>? fileFormat,
+    Expression<String>? sha256Hash,
+    Expression<int>? sizeBytes,
+    Expression<DateTime>? downloadedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (fileId != null) 'file_id': fileId,
+      if (resourceId != null) 'resource_id': resourceId,
+      if (title != null) 'title': title,
+      if (description != null) 'description': description,
+      if (filePath != null) 'file_path': filePath,
+      if (fileFormat != null) 'file_format': fileFormat,
+      if (sha256Hash != null) 'sha256_hash': sha256Hash,
+      if (sizeBytes != null) 'size_bytes': sizeBytes,
+      if (downloadedAt != null) 'downloaded_at': downloadedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DownloadedResourcesCompanion copyWith({
+    Value<String>? fileId,
+    Value<String>? resourceId,
+    Value<String>? title,
+    Value<String>? description,
+    Value<String>? filePath,
+    Value<String>? fileFormat,
+    Value<String>? sha256Hash,
+    Value<int>? sizeBytes,
+    Value<DateTime>? downloadedAt,
+    Value<int>? rowid,
+  }) {
+    return DownloadedResourcesCompanion(
+      fileId: fileId ?? this.fileId,
+      resourceId: resourceId ?? this.resourceId,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      filePath: filePath ?? this.filePath,
+      fileFormat: fileFormat ?? this.fileFormat,
+      sha256Hash: sha256Hash ?? this.sha256Hash,
+      sizeBytes: sizeBytes ?? this.sizeBytes,
+      downloadedAt: downloadedAt ?? this.downloadedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (fileId.present) {
+      map['file_id'] = Variable<String>(fileId.value);
+    }
+    if (resourceId.present) {
+      map['resource_id'] = Variable<String>(resourceId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (filePath.present) {
+      map['file_path'] = Variable<String>(filePath.value);
+    }
+    if (fileFormat.present) {
+      map['file_format'] = Variable<String>(fileFormat.value);
+    }
+    if (sha256Hash.present) {
+      map['sha256_hash'] = Variable<String>(sha256Hash.value);
+    }
+    if (sizeBytes.present) {
+      map['size_bytes'] = Variable<int>(sizeBytes.value);
+    }
+    if (downloadedAt.present) {
+      map['downloaded_at'] = Variable<DateTime>(downloadedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DownloadedResourcesCompanion(')
+          ..write('fileId: $fileId, ')
+          ..write('resourceId: $resourceId, ')
+          ..write('title: $title, ')
+          ..write('description: $description, ')
+          ..write('filePath: $filePath, ')
+          ..write('fileFormat: $fileFormat, ')
+          ..write('sha256Hash: $sha256Hash, ')
+          ..write('sizeBytes: $sizeBytes, ')
+          ..write('downloadedAt: $downloadedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1096,6 +1671,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $SyncOperationsTable syncOperations = $SyncOperationsTable(this);
+  late final $DownloadedResourcesTable downloadedResources =
+      $DownloadedResourcesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1103,6 +1680,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     cachedResources,
     syncOperations,
+    downloadedResources,
   ];
 }
 
@@ -1685,6 +2263,319 @@ typedef $$SyncOperationsTableProcessedTableManager =
       SyncOperationRow,
       PrefetchHooks Function()
     >;
+typedef $$DownloadedResourcesTableCreateCompanionBuilder =
+    DownloadedResourcesCompanion Function({
+      required String fileId,
+      required String resourceId,
+      required String title,
+      Value<String> description,
+      required String filePath,
+      required String fileFormat,
+      required String sha256Hash,
+      required int sizeBytes,
+      Value<DateTime> downloadedAt,
+      Value<int> rowid,
+    });
+typedef $$DownloadedResourcesTableUpdateCompanionBuilder =
+    DownloadedResourcesCompanion Function({
+      Value<String> fileId,
+      Value<String> resourceId,
+      Value<String> title,
+      Value<String> description,
+      Value<String> filePath,
+      Value<String> fileFormat,
+      Value<String> sha256Hash,
+      Value<int> sizeBytes,
+      Value<DateTime> downloadedAt,
+      Value<int> rowid,
+    });
+
+class $$DownloadedResourcesTableFilterComposer
+    extends Composer<_$AppDatabase, $DownloadedResourcesTable> {
+  $$DownloadedResourcesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get fileId => $composableBuilder(
+    column: $table.fileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get resourceId => $composableBuilder(
+    column: $table.resourceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get filePath => $composableBuilder(
+    column: $table.filePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fileFormat => $composableBuilder(
+    column: $table.fileFormat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sha256Hash => $composableBuilder(
+    column: $table.sha256Hash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sizeBytes => $composableBuilder(
+    column: $table.sizeBytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get downloadedAt => $composableBuilder(
+    column: $table.downloadedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DownloadedResourcesTableOrderingComposer
+    extends Composer<_$AppDatabase, $DownloadedResourcesTable> {
+  $$DownloadedResourcesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get fileId => $composableBuilder(
+    column: $table.fileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get resourceId => $composableBuilder(
+    column: $table.resourceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get filePath => $composableBuilder(
+    column: $table.filePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fileFormat => $composableBuilder(
+    column: $table.fileFormat,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sha256Hash => $composableBuilder(
+    column: $table.sha256Hash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sizeBytes => $composableBuilder(
+    column: $table.sizeBytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get downloadedAt => $composableBuilder(
+    column: $table.downloadedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DownloadedResourcesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DownloadedResourcesTable> {
+  $$DownloadedResourcesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get fileId =>
+      $composableBuilder(column: $table.fileId, builder: (column) => column);
+
+  GeneratedColumn<String> get resourceId => $composableBuilder(
+    column: $table.resourceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get filePath =>
+      $composableBuilder(column: $table.filePath, builder: (column) => column);
+
+  GeneratedColumn<String> get fileFormat => $composableBuilder(
+    column: $table.fileFormat,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sha256Hash => $composableBuilder(
+    column: $table.sha256Hash,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sizeBytes =>
+      $composableBuilder(column: $table.sizeBytes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get downloadedAt => $composableBuilder(
+    column: $table.downloadedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$DownloadedResourcesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DownloadedResourcesTable,
+          DownloadedResourceRow,
+          $$DownloadedResourcesTableFilterComposer,
+          $$DownloadedResourcesTableOrderingComposer,
+          $$DownloadedResourcesTableAnnotationComposer,
+          $$DownloadedResourcesTableCreateCompanionBuilder,
+          $$DownloadedResourcesTableUpdateCompanionBuilder,
+          (
+            DownloadedResourceRow,
+            BaseReferences<
+              _$AppDatabase,
+              $DownloadedResourcesTable,
+              DownloadedResourceRow
+            >,
+          ),
+          DownloadedResourceRow,
+          PrefetchHooks Function()
+        > {
+  $$DownloadedResourcesTableTableManager(
+    _$AppDatabase db,
+    $DownloadedResourcesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DownloadedResourcesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DownloadedResourcesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$DownloadedResourcesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> fileId = const Value.absent(),
+                Value<String> resourceId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> description = const Value.absent(),
+                Value<String> filePath = const Value.absent(),
+                Value<String> fileFormat = const Value.absent(),
+                Value<String> sha256Hash = const Value.absent(),
+                Value<int> sizeBytes = const Value.absent(),
+                Value<DateTime> downloadedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DownloadedResourcesCompanion(
+                fileId: fileId,
+                resourceId: resourceId,
+                title: title,
+                description: description,
+                filePath: filePath,
+                fileFormat: fileFormat,
+                sha256Hash: sha256Hash,
+                sizeBytes: sizeBytes,
+                downloadedAt: downloadedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String fileId,
+                required String resourceId,
+                required String title,
+                Value<String> description = const Value.absent(),
+                required String filePath,
+                required String fileFormat,
+                required String sha256Hash,
+                required int sizeBytes,
+                Value<DateTime> downloadedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DownloadedResourcesCompanion.insert(
+                fileId: fileId,
+                resourceId: resourceId,
+                title: title,
+                description: description,
+                filePath: filePath,
+                fileFormat: fileFormat,
+                sha256Hash: sha256Hash,
+                sizeBytes: sizeBytes,
+                downloadedAt: downloadedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DownloadedResourcesTable, DownloadedResourceRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $DownloadedResourcesTable,
+                    DownloadedResourceRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DownloadedResourcesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DownloadedResourcesTable,
+      DownloadedResourceRow,
+      $$DownloadedResourcesTableFilterComposer,
+      $$DownloadedResourcesTableOrderingComposer,
+      $$DownloadedResourcesTableAnnotationComposer,
+      $$DownloadedResourcesTableCreateCompanionBuilder,
+      $$DownloadedResourcesTableUpdateCompanionBuilder,
+      (
+        DownloadedResourceRow,
+        BaseReferences<
+          _$AppDatabase,
+          $DownloadedResourcesTable,
+          DownloadedResourceRow
+        >,
+      ),
+      DownloadedResourceRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1693,4 +2584,6 @@ class $AppDatabaseManager {
       $$CachedResourcesTableTableManager(_db, _db.cachedResources);
   $$SyncOperationsTableTableManager get syncOperations =>
       $$SyncOperationsTableTableManager(_db, _db.syncOperations);
+  $$DownloadedResourcesTableTableManager get downloadedResources =>
+      $$DownloadedResourcesTableTableManager(_db, _db.downloadedResources);
 }

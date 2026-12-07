@@ -1,0 +1,30 @@
+name = "global-study-storage"
+main = "src/index.ts"
+compatibility_date = "2026-12-06"
+
+[observability]
+enabled = true
+
+[vars]
+MAX_UPLOAD_BYTES = "20971520"
+CORS_ORIGIN = "https://study.example.org"
+R2_ACCOUNT_ID = "your-cloudflare-account-id"
+R2_BUCKET_NAME = "your-private-r2-bucket-name"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "your-private-r2-bucket-name"
+
+[[queues.producers]]
+binding = "VALIDATION_QUEUE"
+queue = "global-study-validation"
+
+[[queues.consumers]]
+queue = "global-study-validation"
+max_batch_size = 5
+max_retries = 5
+dead_letter_queue = "global-study-validation-dead-letter"
+
+[[services]]
+binding = "VALIDATION_SERVICE"
+service = "global-study-validation-service"

@@ -6,14 +6,14 @@ import 'package:global_study_platform/core/l10n/locale_controller.dart';
 
 void main() {
   test('English and Swahili strings are available', () {
-    expect(
-      AppStrings(const Locale('en')).homeGreeting,
-      'Welcome to your learning space',
-    );
-    expect(
-      AppStrings(const Locale('sw')).homeGreeting,
-      'Karibu kwenye nafasi yako ya kujifunzia',
-    );
+    final english = AppStrings(const Locale('en'));
+    final swahili = AppStrings(const Locale('sw'));
+    expect(english.homeGreeting, 'Welcome to your learning space');
+    expect(swahili.homeGreeting, 'Karibu kwenye nafasi yako ya kujifunzia');
+    expect(english.downloadQueue, 'Download queue');
+    expect(swahili.downloadQueue, 'Foleni ya vipakuliwa');
+    expect(english.queued, 'Waiting to download');
+    expect(swahili.queued, 'Inasubiri kupakuliwa');
     expect(
       AppStrings.supportedLocales.map((locale) => locale.languageCode),
       containsAll(['en', 'sw']),

@@ -60,6 +60,76 @@ class AppStrings {
   String get nameRequired => _text('nameRequired');
   String get discoverMaterials => _text('discoverMaterials');
   String get moderation => _text('moderation');
+  String get explore => _text('explore');
+  String get upload => _text('upload');
+  String get myLibrary => _text('myLibrary');
+  String get downloads => _text('downloads');
+  String get searchMaterials => _text('searchMaterials');
+  String get filter => _text('filter');
+  String get sort => _text('sort');
+  String get recent => _text('recent');
+  String get popular => _text('popular');
+  String get related => _text('related');
+  String get popularityDisclaimer => _text('popularityDisclaimer');
+  String get applyFilters => _text('applyFilters');
+  String get clearFilters => _text('clearFilters');
+  String get noResults => _text('noResults');
+  String get loadMore => _text('loadMore');
+  String get resourceDetails => _text('resourceDetails');
+  String get resourceType => _text('resourceType');
+  String get academicYear => _text('academicYear');
+  String get fileFormat => _text('fileFormat');
+  String get country => _text('country');
+  String get educationLevel => _text('educationLevel');
+  String get institution => _text('institution');
+  String get programme => _text('programme');
+  String get course => _text('course');
+  String get subject => _text('subject');
+  String get topic => _text('topic');
+  String get licence => _text('licence');
+  String get publicVisibility => _text('publicVisibility');
+  String get privateVisibility => _text('privateVisibility');
+  String get fileSize => _text('fileSize');
+  String get download => _text('download');
+  String get downloaded => _text('downloaded');
+  String get downloadFailed => _text('downloadFailed');
+  String get downloadProgress => _text('downloadProgress');
+  String get uploadTitle => _text('uploadTitle');
+  String get chooseFile => _text('chooseFile');
+  String get title => _text('title');
+  String get description => _text('description');
+  String get selectLicence => _text('selectLicence');
+  String get chooseVisibility => _text('chooseVisibility');
+  String get publicUpload => _text('publicUpload');
+  String get privateUpload => _text('privateUpload');
+  String get uploadProgress => _text('uploadProgress');
+  String get startUpload => _text('startUpload');
+  String get cancelUpload => _text('cancelUpload');
+  String get cancelDownload => _text('cancelDownload');
+  String get retryUpload => _text('retryUpload');
+  String get withdraw => _text('withdraw');
+  String get withdrawn => _text('withdrawn');
+  String get uploadComplete => _text('uploadComplete');
+  String get uploadFailed => _text('uploadFailed');
+  String get unsupportedFile => _text('unsupportedFile');
+  String get loginToUpload => _text('loginToUpload');
+  String get myDownloads => _text('myDownloads');
+  String get offlineAvailable => _text('offlineAvailable');
+  String get validationPending => _text('validationPending');
+  String get downloadCount => _text('downloadCount');
+  String get resourceNotFound => _text('resourceNotFound');
+  String get filters => _text('filters');
+  String get fileSelected => _text('fileSelected');
+  String get noDownloads => _text('noDownloads');
+  String get relatedMaterials => _text('relatedMaterials');
+  String get libraryLoadFailed => _text('libraryLoadFailed');
+  String get uploadDescription => _text('uploadDescription');
+  String get optional => _text('optional');
+  String get removeDownload => _text('removeDownload');
+  String get downloadQueue => _text('downloadQueue');
+  String get queued => _text('queued');
+  String get openOffline => _text('openOffline');
+  String get openOfflineFailed => _text('openOfflineFailed');
 
   static const _localizedValues = <String, Map<String, String>>{
     'en': {
@@ -111,6 +181,80 @@ class AppStrings {
       'nameRequired': 'Enter your name.',
       'discoverMaterials': 'Discover study materials',
       'moderation': 'Moderation tools',
+      'explore': 'Explore',
+      'upload': 'Upload',
+      'myLibrary': 'My library',
+      'downloads': 'Downloads',
+      'searchMaterials': 'Search study materials',
+      'filter': 'Filter',
+      'sort': 'Sort',
+      'recent': 'Recent',
+      'popular': 'Popular',
+      'related': 'Related',
+      'popularityDisclaimer': 'Download activity is a popularity signal, not a measure of academic quality.',
+      'applyFilters': 'Apply filters',
+      'clearFilters': 'Clear filters',
+      'noResults': 'No study materials match your search yet.',
+      'loadMore': 'Load more',
+      'resourceDetails': 'Resource details',
+      'resourceType': 'Resource type',
+      'academicYear': 'Academic year',
+      'fileFormat': 'File format',
+      'country': 'Country',
+      'educationLevel': 'Education level',
+      'institution': 'Institution',
+      'programme': 'Programme',
+      'course': 'Course',
+      'subject': 'Subject',
+      'topic': 'Topic',
+      'licence': 'Licence',
+      'publicVisibility': 'Public',
+      'privateVisibility': 'Private',
+      'fileSize': 'File size',
+      'download': 'Download for offline use',
+      'downloaded': 'Available offline',
+      'downloadFailed':
+          'The resource could not be downloaded. Please try again.',
+      'downloadProgress': 'Downloading resource',
+      'uploadTitle': 'Share a study resource',
+      'chooseFile': 'Choose a PDF, JPEG, or PNG',
+      'title': 'Title',
+      'description': 'Description',
+      'selectLicence': 'Select a licence',
+      'chooseVisibility': 'Who can access this resource?',
+      'publicUpload': 'Public — submit for review before publication',
+      'privateUpload': 'Private — only you and authorized moderators',
+      'uploadProgress': 'Uploading and validating file',
+      'startUpload': 'Submit resource',
+      'cancelUpload': 'Cancel upload',
+      'cancelDownload': 'Cancel download',
+      'retryUpload': 'Retry upload',
+      'withdraw': 'Withdraw resource',
+      'withdrawn':
+          'The resource was withdrawn and is no longer available publicly.',
+      'uploadComplete':
+          'Resource submitted. Validation and moderation are pending.',
+      'uploadFailed': 'The resource could not be uploaded. Please try again.',
+      'unsupportedFile': 'Choose a PDF, JPEG, or PNG file up to 20 MB.',
+      'loginToUpload': 'Sign in with a contributor account to upload.',
+      'myDownloads': 'My offline materials',
+      'offlineAvailable': 'Saved on this device',
+      'validationPending': 'Server validation and moderation are pending.',
+      'downloadCount': 'Downloads',
+      'resourceNotFound': 'This resource is unavailable or has been removed.',
+      'filters': 'Study material filters',
+      'fileSelected': 'Selected file',
+      'noDownloads':
+          'Downloaded materials will appear here for offline access.',
+      'relatedMaterials': 'Related materials',
+      'libraryLoadFailed': 'Study materials could not be loaded. Check your connection and try again.',
+      'uploadDescription': 'Choose a licence and visibility. Public resources are reviewed before they can be published.',
+      'optional': 'Optional',
+      'removeDownload': 'Remove downloaded file',
+      'downloadQueue': 'Download queue',
+      'queued': 'Waiting to download',
+      'openOffline': 'Open offline file',
+      'openOfflineFailed': 'No app could open this downloaded file.',
     },
     'sw': {
       'appTitle': 'Global Study',
@@ -161,6 +305,80 @@ class AppStrings {
       'nameRequired': 'Weka jina lako.',
       'discoverMaterials': 'Gundua nyenzo za kujifunzia',
       'moderation': 'Zana za usimamizi',
+      'explore': 'Vinjari',
+      'upload': 'Pakia',
+      'myLibrary': 'Maktaba yangu',
+      'downloads': 'Vipakuliwa',
+      'searchMaterials': 'Tafuta nyenzo za kujifunzia',
+      'filter': 'Chuja',
+      'sort': 'Panga',
+      'recent': 'Za hivi karibuni',
+      'popular': 'Maarufu',
+      'related': 'Zinazohusiana',
+      'popularityDisclaimer':
+          'Idadi ya vipakuliwa inaonyesha umaarufu tu, si ubora wa kitaaluma.',
+      'applyFilters': 'Tumia vichujio',
+      'clearFilters': 'Ondoa vichujio',
+      'noResults': 'Hakuna nyenzo zinazolingana na utafutaji wako kwa sasa.',
+      'loadMore': 'Pakia zaidi',
+      'resourceDetails': 'Maelezo ya nyenzo',
+      'resourceType': 'Aina ya nyenzo',
+      'academicYear': 'Mwaka wa masomo',
+      'fileFormat': 'Muundo wa faili',
+      'country': 'Nchi',
+      'educationLevel': 'Kiwango cha elimu',
+      'institution': 'Taasisi',
+      'programme': 'Programu ya masomo',
+      'course': 'Kozi',
+      'subject': 'Somo',
+      'topic': 'Mada',
+      'licence': 'Leseni',
+      'publicVisibility': 'Umma',
+      'privateVisibility': 'Binafsi',
+      'fileSize': 'Ukubwa wa faili',
+      'download': 'Pakua kwa matumizi bila intaneti',
+      'downloaded': 'Inapatikana bila intaneti',
+      'downloadFailed': 'Nyenzo haikuweza kupakuliwa. Tafadhali jaribu tena.',
+      'downloadProgress': 'Inapakua nyenzo',
+      'uploadTitle': 'Shiriki nyenzo ya kujifunzia',
+      'chooseFile': 'Chagua PDF, JPEG au PNG',
+      'title': 'Kichwa',
+      'description': 'Maelezo',
+      'selectLicence': 'Chagua leseni',
+      'chooseVisibility': 'Nani anaweza kufikia nyenzo hii?',
+      'publicUpload': 'Umma — itakaguliwa kabla ya kuchapishwa',
+      'privateUpload': 'Binafsi — wewe na wasimamizi walioidhinishwa tu',
+      'uploadProgress': 'Inapakia na kuthibitisha faili',
+      'startUpload': 'Wasilisha nyenzo',
+      'cancelUpload': 'Ghairi upakiaji',
+      'cancelDownload': 'Ghairi upakuaji',
+      'retryUpload': 'Jaribu kupakia tena',
+      'withdraw': 'Ondoa nyenzo',
+      'withdrawn': 'Nyenzo imeondolewa na haipatikani tena kwa umma.',
+      'uploadComplete':
+          'Nyenzo imewasilishwa. Uthibitishaji na ukaguzi unasubiri.',
+      'uploadFailed': 'Nyenzo haikuweza kupakiwa. Tafadhali jaribu tena.',
+      'unsupportedFile': 'Chagua PDF, JPEG au PNG isiyozidi MB 20.',
+      'loginToUpload': 'Ingia kwa akaunti ya mchangiaji ili kupakia.',
+      'myDownloads': 'Nyenzo zangu za nje ya mtandao',
+      'offlineAvailable': 'Imehifadhiwa kwenye kifaa hiki',
+      'validationPending': 'Uthibitishaji na ukaguzi wa seva unasubiri.',
+      'downloadCount': 'Vipakuliwa',
+      'resourceNotFound': 'Nyenzo hii haipatikani au imeondolewa.',
+      'filters': 'Vichujio vya nyenzo za masomo',
+      'fileSelected': 'Faili iliyochaguliwa',
+      'noDownloads':
+          'Nyenzo zilizopakuliwa zitaonekana hapa kwa matumizi bila intaneti.',
+      'relatedMaterials': 'Nyenzo zinazohusiana',
+      'libraryLoadFailed':
+          'Nyenzo hazikuweza kupakiwa. Kagua muunganisho ujaribu tena.',
+      'uploadDescription': 'Chagua leseni na mwonekano. Nyenzo za umma hukaguliwa kabla ya kuchapishwa.',
+      'optional': 'Si lazima',
+      'removeDownload': 'Ondoa faili lililopakuliwa',
+      'downloadQueue': 'Foleni ya vipakuliwa',
+      'queued': 'Inasubiri kupakuliwa',
+      'openOffline': 'Fungua faili bila intaneti',
+      'openOfflineFailed': 'Hakuna programu iliyoweza kufungua faili hili.',
     },
   };
 }

@@ -7,8 +7,12 @@ import '../../features/auth/application/auth_controller.dart';
 import '../../features/auth/presentation/auth_screens.dart';
 import '../../features/auth/presentation/onboarding_screen.dart';
 import '../../features/auth/presentation/profile_screen.dart';
+import '../../features/downloads/presentation/downloads_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/home/presentation/splash_screen.dart';
+import '../../features/library/presentation/library_screen.dart';
+import '../../features/library/presentation/resource_detail_screen.dart';
+import '../../features/upload/presentation/upload_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final refresh = _RouterRefresh();
@@ -39,8 +43,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         return auth.isAuthenticated ? '/home' : '/onboarding';
       }
       if (!auth.isAuthenticated &&
-          (location == '/home' || location == '/profile')) {
+          const {'/home', '/profile', '/upload'}.contains(location)) {
         return '/login?from=${Uri.encodeComponent(state.uri.toString())}';
+      }
+      if (location == '/upload' &&
+          !const {'contributor', 'educator', 'moderator', 'admin'}.contains(
+            auth.user?.role,
+          )) {
+        return '/home';
       }
       if (location == '/moderation' &&
           !const {'moderator', 'admin'}.contains(auth.user?.role)) {
@@ -70,6 +80,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const PasswordRecoveryScreen(),
       ),
       GoRoute(path: '/home', builder: (context, state) => const HomeScreen()),
+      GoRoute(
+        path: '/explore',
+        builder: (context, state) => const LibraryScreen(),
+      ),
+      GoRoute(
+        path: '/resources/:resourceId',
+        builder: (context, state) => ResourceDetailScreen(
+          resourceId: state.pathParameters['resourceId']!,
+        ),
+      ),
+      GoRoute(
+        path: '/upload',
+        builder: (context, state) => const UploadScreen(),
+      ),
+      GoRoute(
+        path: '/my-library',
+        builder: (context, state) => const DownloadsScreen(myLibrary: true),
+      ),
+      GoRoute(
+        path: '/downloads',
+        builder: (context, state) => const DownloadsScreen(),
+      ),
       GoRoute(
         path: '/profile',
         builder: (context, state) => const ProfileScreen(),

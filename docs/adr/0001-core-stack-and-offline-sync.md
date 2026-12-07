@@ -1,6 +1,6 @@
 # ADR 0001: Core stack and offline synchronization
 
-- **Status:** Accepted for Phase 0
+- **Status:** Accepted; Phase 2 implementation details recorded
 - **Date:** 2026-12-06
 
 ## Context
@@ -28,15 +28,27 @@ long-lived service credentials.
 
 ## Upload, validation, and download flow
 
-Uploads enter a quarantine object location through narrowly scoped,
-short-lived authorization. An asynchronous Worker validates actual magic bytes,
-MIME consistency, file size, and malware status; it computes a SHA-256 digest.
-Unvalidated objects are never published. A validated file still requires
-moderation before public availability.
+The authenticated Worker issues a five-minute `aws4fetch`-signed R2 `PUT`
+bound to a random quarantine key, declared MIME type, and requested size. The
+mobile client uploads directly to the private bucket. On completion, the Worker
+checks the stored object's actual size and magic bytes against the MIME
+declaration, then sends it through a Cloudflare Queue and private service
+binding to a separately deployed validation service. Malware scanning, PDF
+extraction, SHA-256 hashing, thumbnails/previews, and other heavy work run in
+that service. Unvalidated objects are never published; a clean scan still
+requires explicit moderation approval.
 
-Public downloads are available only for approved public resources. Private
-downloads require a fresh authorization check and a short-lived signed URL.
-Neither client-provided extensions nor knowledge of an R2 key grants access.
+Public downloads are available only for published, approved, unflagged public
+resources with validated, approved files. Private downloads require an
+authenticated owner or authorized moderator/admin. The Worker issues a
+five-minute presigned R2 `GET` only after checking the current authorization.
+That URL remains valid until expiry if permissions change, so it must not be
+logged or cached. Public browsing uses a restricted index view; download counts
+track URL issuance and are clearly labeled activity, not academic quality.
+
+The mobile app stores completed downloads in app-private storage, verifies the
+server-provided SHA-256 digest, and registers the local path in Drift. This
+preserves downloaded material when its contributor or the network goes offline.
 
 ## Sync and conflict rules
 
@@ -65,7 +77,9 @@ permit cleanup.
 ## Roadmap
 
 Phase 0 establishes rules, architecture, threat model, schema, and baseline
-policies. Phase 1 adds identity, taxonomy, search, and app shells. Phase 2 adds
-moderated uploads and controlled file delivery. Phase 3 delivers offline
-library/reader synchronization and conflict resolution. Phase 4+ adds consented
-grounded AI, operational scaling, accessibility, and further localization.
+policies. Phase 1 adds identity, localization, and app foundations. Phase 2
+adds public library search, metadata filters, uploads, validation/moderation,
+controlled downloads, and local download registration. Phase 3 delivers
+offline library/reader synchronization and conflict resolution. Phase 4+ adds
+consented grounded AI, operational scaling, accessibility, and further
+localization.

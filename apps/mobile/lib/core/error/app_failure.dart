@@ -5,6 +5,9 @@ enum AppFailureCode {
   authenticationFailed,
   networkUnavailable,
   profileUpdateFailed,
+  libraryLoadFailed,
+  uploadFailed,
+  downloadFailed,
 }
 
 class AppFailure implements Exception {
@@ -17,5 +20,8 @@ class AppFailure implements Exception {
     AppFailureCode.authenticationFailed => strings.authenticationFailed,
     AppFailureCode.networkUnavailable => strings.networkUnavailable,
     AppFailureCode.profileUpdateFailed => strings.profileUpdateFailed,
+    AppFailureCode.libraryLoadFailed => strings.libraryLoadFailed,
+    AppFailureCode.uploadFailed => strings.uploadFailed,
+    AppFailureCode.downloadFailed => strings.downloadFailed,
   };
 }
