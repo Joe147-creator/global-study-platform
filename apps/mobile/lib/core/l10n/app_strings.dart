@@ -135,6 +135,55 @@ class AppStrings {
   String get previewDescription => _text('previewDescription');
   String get previewUploadsDisabled => _text('previewUploadsDisabled');
   String get previewDownloadsDisabled => _text('previewDownloadsDisabled');
+  String get workspaceTitle => _text('workspaceTitle');
+  String get workspaceSaved => _text('workspaceSaved');
+  String get saveResourceOffline => _text('saveResourceOffline');
+  String get removeSavedResource => _text('removeSavedResource');
+  String get workspaceFolders => _text('workspaceFolders');
+  String get workspaceNotes => _text('workspaceNotes');
+  String get workspaceBookmarks => _text('workspaceBookmarks');
+  String get workspaceProgress => _text('workspaceProgress');
+  String get syncSynced => _text('syncSynced');
+  String get syncPending => _text('syncPending');
+  String get syncSyncing => _text('syncSyncing');
+  String get syncOffline => _text('syncOffline');
+  String get syncError => _text('syncError');
+  String get syncConflict => _text('syncConflict');
+  String get keepLocalChanges => _text('keepLocalChanges');
+  String get useServerVersion => _text('useServerVersion');
+  String get createNote => _text('createNote');
+  String get editNote => _text('editNote');
+  String get saveNote => _text('saveNote');
+  String get deleteNote => _text('deleteNote');
+  String get pinNote => _text('pinNote');
+  String get archiveNote => _text('archiveNote');
+  String get noteTitle => _text('noteTitle');
+  String get noteBody => _text('noteBody');
+  String get tags => _text('tags');
+  String get folder => _text('folder');
+  String get parentFolder => _text('parentFolder');
+  String get noFolder => _text('noFolder');
+  String get noFolders => _text('noFolders');
+  String get createFolder => _text('createFolder');
+  String get folderName => _text('folderName');
+  String get folderDescription => _text('folderDescription');
+  String get noNotes => _text('noNotes');
+  String get noteSaved => _text('noteSaved');
+  String get noteDeleted => _text('noteDeleted');
+  String get linkedResource => _text('linkedResource');
+  String get bookmark => _text('bookmark');
+  String get removeBookmark => _text('removeBookmark');
+  String get addHighlight => _text('addHighlight');
+  String get selectedText => _text('selectedText');
+  String get annotation => _text('annotation');
+  String get noAnnotations => _text('noAnnotations');
+  String get updateProgress => _text('updateProgress');
+  String get pageNumber => _text('pageNumber');
+  String get markCompleted => _text('markCompleted');
+  String get noProgress => _text('noProgress');
+  String get progressCompleted => _text('progressCompleted');
+  String get progressInProgress => _text('progressInProgress');
+  String get progressNotStarted => _text('progressNotStarted');
 
   static const _localizedValues = <String, Map<String, String>>{
     'en': {
@@ -265,6 +314,56 @@ class AppStrings {
       'previewDescription': 'Sample content only. Sign-in, uploads, and downloads are disabled; nothing is sent to a backend.',
       'previewUploadsDisabled': 'Uploads are disabled in local preview. Connect Supabase and the storage Worker to publish resources.',
       'previewDownloadsDisabled': 'Downloads are disabled in local preview. This sample file is metadata only.',
+      'workspaceTitle': 'Personal study workspace',
+      'workspaceSaved': 'Saved & offline',
+      'saveResourceOffline': 'Save resource details offline',
+      'removeSavedResource': 'Remove saved resource',
+      'workspaceFolders': 'Folders',
+      'workspaceNotes': 'Notes',
+      'workspaceBookmarks': 'Bookmarks & highlights',
+      'workspaceProgress': 'Recent progress',
+      'syncSynced': 'All changes synced',
+      'syncPending': 'Changes waiting to sync',
+      'syncSyncing': 'Syncing changes',
+      'syncOffline': 'Offline; changes are saved on this device',
+      'syncError': 'Sync needs attention',
+      'syncConflict':
+          'A newer server edit exists. Your local edit is preserved.',
+      'keepLocalChanges': 'Keep my edit',
+      'useServerVersion': 'Use server copy',
+      'createNote': 'New note',
+      'editNote': 'Edit note',
+      'saveNote': 'Save note',
+      'deleteNote': 'Delete note',
+      'pinNote': 'Pin note',
+      'archiveNote': 'Archive note',
+      'noteTitle': 'Note title',
+      'noteBody': 'Write your study notes in Markdown',
+      'tags': 'Tags (comma separated)',
+      'folder': 'Folder',
+      'parentFolder': 'Parent folder',
+      'noFolder': 'No folder',
+      'noFolders': 'Create a folder to organize your study notes.',
+      'createFolder': 'Create folder',
+      'folderName': 'Folder name',
+      'folderDescription': 'Description',
+      'noNotes': 'Your study notes will appear here.',
+      'noteSaved': 'Note saved on this device.',
+      'noteDeleted': 'Note deleted.',
+      'linkedResource': 'Linked resource ID (optional)',
+      'bookmark': 'Add bookmark',
+      'removeBookmark': 'Remove bookmark',
+      'addHighlight': 'Add highlight or annotation',
+      'selectedText': 'Highlighted text',
+      'annotation': 'Annotation note',
+      'noAnnotations': 'No bookmarks or highlights yet.',
+      'updateProgress': 'Update reading progress',
+      'pageNumber': 'Page number',
+      'markCompleted': 'Mark as completed',
+      'noProgress': 'Recently opened resources will appear here.',
+      'progressCompleted': 'Completed',
+      'progressInProgress': 'In progress',
+      'progressNotStarted': 'Not started',
     },
     'sw': {
       'appTitle': 'Global Study',
@@ -394,6 +493,55 @@ class AppStrings {
       'previewDescription': 'Maudhui ni ya mfano tu. Kuingia, kupakia na kupakua kumezimwa; hakuna data inayotumwa kwa seva.',
       'previewUploadsDisabled': 'Upakiaji umezimwa kwenye onyesho la ndani. Unganisha Supabase na Worker ya hifadhi ili kuchapisha nyenzo.',
       'previewDownloadsDisabled': 'Upakuaji umezimwa kwenye onyesho la ndani. Faili hii ya mfano ina taarifa tu.',
+      'workspaceTitle': 'Nafasi binafsi ya masomo',
+      'workspaceSaved': 'Zilizohifadhiwa na za nje ya mtandao',
+      'saveResourceOffline': 'Hifadhi maelezo ya nyenzo bila intaneti',
+      'removeSavedResource': 'Ondoa nyenzo iliyohifadhiwa',
+      'workspaceFolders': 'Mafolda',
+      'workspaceNotes': 'Madokezo',
+      'workspaceBookmarks': 'Alamisho na vivutio',
+      'workspaceProgress': 'Maendeleo ya hivi karibuni',
+      'syncSynced': 'Mabadiliko yote yamesawazishwa',
+      'syncPending': 'Mabadiliko yanasubiri kusawazishwa',
+      'syncSyncing': 'Inasawazisha mabadiliko',
+      'syncOffline': 'Nje ya mtandao; mabadiliko yamehifadhiwa kwenye kifaa',
+      'syncError': 'Usawazishaji unahitaji kuangaliwa',
+      'syncConflict': 'Kuna mabadiliko mapya zaidi seva. Mabadiliko yako ya ndani yamehifadhiwa.',
+      'keepLocalChanges': 'Hifadhi mabadiliko yangu',
+      'useServerVersion': 'Tumia nakala ya seva',
+      'createNote': 'Dokezo jipya',
+      'editNote': 'Hariri dokezo',
+      'saveNote': 'Hifadhi dokezo',
+      'deleteNote': 'Futa dokezo',
+      'pinNote': 'Bandika dokezo',
+      'archiveNote': 'Weka dokezo kwenye kumbukumbu',
+      'noteTitle': 'Kichwa cha dokezo',
+      'noteBody': 'Andika madokezo yako ya masomo kwa Markdown',
+      'tags': 'Lebo (tenganisha kwa koma)',
+      'folder': 'Folda',
+      'parentFolder': 'Folda mama',
+      'noFolder': 'Bila folda',
+      'noFolders': 'Tengeneza folda kupanga madokezo yako.',
+      'createFolder': 'Tengeneza folda',
+      'folderName': 'Jina la folda',
+      'folderDescription': 'Maelezo',
+      'noNotes': 'Madokezo yako ya masomo yataonekana hapa.',
+      'noteSaved': 'Dokezo limehifadhiwa kwenye kifaa hiki.',
+      'noteDeleted': 'Dokezo limefutwa.',
+      'linkedResource': 'Kitambulisho cha nyenzo iliyounganishwa (si lazima)',
+      'bookmark': 'Ongeza alamisho',
+      'removeBookmark': 'Ondoa alamisho',
+      'addHighlight': 'Ongeza kivutio au ufafanuzi',
+      'selectedText': 'Maandishi yaliyoangaziwa',
+      'annotation': 'Dokezo la ufafanuzi',
+      'noAnnotations': 'Bado hakuna alamisho au vivutio.',
+      'updateProgress': 'Sasisha maendeleo ya kusoma',
+      'pageNumber': 'Nambari ya ukurasa',
+      'markCompleted': 'Weka kuwa imekamilika',
+      'noProgress': 'Nyenzo ulizofungua hivi karibuni zitaonekana hapa.',
+      'progressCompleted': 'Imekamilika',
+      'progressInProgress': 'Inaendelea',
+      'progressNotStarted': 'Haijaanza',
     },
   };
 }

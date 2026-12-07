@@ -13,6 +13,8 @@ import '../../features/home/presentation/splash_screen.dart';
 import '../../features/library/presentation/library_screen.dart';
 import '../../features/library/presentation/resource_detail_screen.dart';
 import '../../features/upload/presentation/upload_screen.dart';
+import '../../features/workspace/presentation/note_editor_screen.dart';
+import '../../features/workspace/presentation/workspace_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final refresh = _RouterRefresh();
@@ -47,9 +49,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         return '/login?from=${Uri.encodeComponent(state.uri.toString())}';
       }
       if (location == '/upload' &&
-          !const {'contributor', 'educator', 'moderator', 'admin'}.contains(
-            auth.user?.role,
-          )) {
+          !const {
+            'contributor',
+            'educator',
+            'moderator',
+            'admin',
+          }.contains(auth.user?.role)) {
         return '/home';
       }
       if (location == '/moderation' &&
@@ -96,7 +101,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/my-library',
-        builder: (context, state) => const DownloadsScreen(myLibrary: true),
+        builder: (context, state) => const WorkspaceScreen(),
+      ),
+      GoRoute(
+        path: '/workspace/notes/new',
+        builder: (context, state) => NoteEditorScreen(
+          resourceId: state.uri.queryParameters['resourceId'],
+        ),
+      ),
+      GoRoute(
+        path: '/workspace/notes/:noteId',
+        builder: (context, state) =>
+            NoteEditorScreen(noteId: state.pathParameters['noteId']!),
       ),
       GoRoute(
         path: '/downloads',

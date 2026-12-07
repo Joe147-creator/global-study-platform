@@ -41,7 +41,8 @@ void main() {
       expect(submitButton.onPressed, isNull);
 
       container.read(appRouterProvider).go('/resources/preview-biology');
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       expect(
         find.text(
           'Downloads are disabled in local preview. This sample file is metadata only.',

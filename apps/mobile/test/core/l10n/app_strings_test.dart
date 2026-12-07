@@ -14,6 +14,13 @@ void main() {
     expect(swahili.downloadQueue, 'Foleni ya vipakuliwa');
     expect(english.queued, 'Waiting to download');
     expect(swahili.queued, 'Inasubiri kupakuliwa');
+    expect(english.workspaceTitle, 'Personal study workspace');
+    expect(swahili.workspaceTitle, 'Nafasi binafsi ya masomo');
+    expect(english.syncOffline, 'Offline; changes are saved on this device');
+    expect(
+      swahili.syncOffline,
+      'Nje ya mtandao; mabadiliko yamehifadhiwa kwenye kifaa',
+    );
     expect(
       AppStrings.supportedLocales.map((locale) => locale.languageCode),
       containsAll(['en', 'sw']),
