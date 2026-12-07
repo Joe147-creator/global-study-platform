@@ -1,5 +1,13 @@
+import 'package:flutter/foundation.dart';
+
 class AppConfig {
   const AppConfig._();
+
+  static const previewModeRequested = bool.fromEnvironment(
+    'PREVIEW_MODE',
+    defaultValue: false,
+  );
+  static const isPreviewMode = kDebugMode && previewModeRequested;
 
   static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
   static const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');

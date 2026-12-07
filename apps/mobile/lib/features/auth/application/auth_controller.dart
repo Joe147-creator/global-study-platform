@@ -7,12 +7,16 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/error/app_failure.dart';
 import '../../../core/l10n/locale_controller.dart';
+import '../data/preview_auth_repository.dart';
 import '../data/supabase_auth_repository.dart';
 import '../data/unavailable_auth_repository.dart';
 import '../domain/app_user.dart';
 import '../domain/auth_repository.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  if (AppConfig.isPreviewMode) {
+    return PreviewAuthRepository();
+  }
   if (!AppConfig.isSupabaseConfigured) {
     return UnavailableAuthRepository();
   }
@@ -110,6 +114,17 @@ class AuthController extends Notifier<AuthState> {
       state = AuthState(user: state.user, failure: failure);
       rethrow;
     }
+  }
+
+  void enterPreview() {
+    if (!AppConfig.isPreviewMode) {
+      throw const AppFailure(AppFailureCode.configurationMissing);
+    }
+    final repository = ref.read(authRepositoryProvider);
+    if (repository is! PreviewAuthRepository) {
+      throw const AppFailure(AppFailureCode.configurationMissing);
+    }
+    _applyUser(repository.enterPreview());
   }
 
   Future<void> updateProfile({

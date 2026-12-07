@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/error/app_failure.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../application/library_providers.dart';
@@ -69,6 +70,17 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             constraints: const BoxConstraints(maxWidth: 960),
             child: Column(
               children: [
+                if (AppConfig.isPreviewMode)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                    child: Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.visibility_outlined),
+                        title: Text(strings.previewMode),
+                        subtitle: Text(strings.previewDescription),
+                      ),
+                    ),
+                  ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
                   child: Row(

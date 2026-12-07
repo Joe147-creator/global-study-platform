@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/error/app_failure.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../library/data/library_repository.dart';
@@ -68,6 +69,14 @@ class _UploadScreenState extends ConsumerState<UploadScreen> {
               child: ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
+                  if (AppConfig.isPreviewMode)
+                    Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.visibility_outlined),
+                        title: Text(strings.previewMode),
+                        subtitle: Text(strings.previewUploadsDisabled),
+                      ),
+                    ),
                   Text(
                     strings.uploadDescription,
                     style: theme.textTheme.bodyMedium,
@@ -239,7 +248,9 @@ class _UploadScreenState extends ConsumerState<UploadScreen> {
                     )
                   else ...[
                     FilledButton.icon(
-                      onPressed: _submitted ? null : _submit,
+                      onPressed: _submitted || AppConfig.isPreviewMode
+                          ? null
+                          : _submit,
                       icon: const Icon(Icons.cloud_upload_outlined),
                       label: Text(
                         _retryUpload
@@ -330,6 +341,7 @@ class _UploadScreenState extends ConsumerState<UploadScreen> {
   }
 
   Future<void> _submit() async {
+    if (AppConfig.isPreviewMode) return;
     final strings = AppStrings.of(context);
     final title = _titleController.text.trim();
     final file = _selectedFile;
@@ -444,6 +456,7 @@ class _UploadScreenState extends ConsumerState<UploadScreen> {
   }
 
   Future<void> _withdraw() async {
+    if (AppConfig.isPreviewMode) return;
     final strings = AppStrings.of(context);
     final resourceId = _resourceId;
     if (resourceId == null) return;

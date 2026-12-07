@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/error/app_failure.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../auth/application/auth_controller.dart';
@@ -80,6 +81,14 @@ class HomeScreen extends ConsumerWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 20, 24, 36),
               children: [
+                if (AppConfig.isPreviewMode)
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.visibility_outlined),
+                      title: Text(strings.previewMode),
+                      subtitle: Text(strings.previewDescription),
+                    ),
+                  ),
                 Text(
                   strings.homeGreeting,
                   style: theme.textTheme.headlineMedium,

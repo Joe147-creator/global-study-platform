@@ -1,13 +1,16 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../application/auth_controller.dart';
 
-class OnboardingScreen extends StatelessWidget {
+class OnboardingScreen extends ConsumerWidget {
   const OnboardingScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppStrings.of(context);
     final theme = Theme.of(context);
     return Scaffold(
@@ -47,15 +50,29 @@ class OnboardingScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 32),
-                  FilledButton(
-                    onPressed: () => context.go('/login'),
-                    child: Text(strings.getStarted),
-                  ),
-                  const SizedBox(height: 12),
-                  OutlinedButton(
-                    onPressed: () => context.go('/register'),
-                    child: Text(strings.createAccount),
-                  ),
+                  if (AppConfig.isPreviewMode) ...[
+                    FilledButton(
+                      onPressed: () {
+                        ref
+                            .read(authControllerProvider.notifier)
+                            .enterPreview();
+                        context.go('/home');
+                      },
+                      child: Text(strings.explorePreview),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(strings.previewDescription),
+                  ] else ...[
+                    FilledButton(
+                      onPressed: () => context.go('/login'),
+                      child: Text(strings.getStarted),
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: () => context.go('/register'),
+                      child: Text(strings.createAccount),
+                    ),
+                  ],
                 ],
               ),
             ),

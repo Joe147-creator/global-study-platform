@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:open_filex/open_filex.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/database/app_database_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../application/download_queue.dart';
@@ -39,6 +40,17 @@ class DownloadsScreen extends ConsumerWidget {
               .toList(growable: false);
           return Column(
             children: [
+              if (AppConfig.isPreviewMode)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  child: Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.visibility_outlined),
+                      title: Text(strings.previewMode),
+                      subtitle: Text(strings.previewDownloadsDisabled),
+                    ),
+                  ),
+                ),
               if (visibleJobs.isNotEmpty)
                 _DownloadQueueSection(queue: queue, jobs: visibleJobs),
               Expanded(

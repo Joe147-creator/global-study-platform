@@ -130,6 +130,11 @@ class AppStrings {
   String get queued => _text('queued');
   String get openOffline => _text('openOffline');
   String get openOfflineFailed => _text('openOfflineFailed');
+  String get explorePreview => _text('explorePreview');
+  String get previewMode => _text('previewMode');
+  String get previewDescription => _text('previewDescription');
+  String get previewUploadsDisabled => _text('previewUploadsDisabled');
+  String get previewDownloadsDisabled => _text('previewDownloadsDisabled');
 
   static const _localizedValues = <String, Map<String, String>>{
     'en': {
@@ -255,6 +260,11 @@ class AppStrings {
       'queued': 'Waiting to download',
       'openOffline': 'Open offline file',
       'openOfflineFailed': 'No app could open this downloaded file.',
+      'explorePreview': 'Explore local preview',
+      'previewMode': 'Local preview mode',
+      'previewDescription': 'Sample content only. Sign-in, uploads, and downloads are disabled; nothing is sent to a backend.',
+      'previewUploadsDisabled': 'Uploads are disabled in local preview. Connect Supabase and the storage Worker to publish resources.',
+      'previewDownloadsDisabled': 'Downloads are disabled in local preview. This sample file is metadata only.',
     },
     'sw': {
       'appTitle': 'Global Study',
@@ -379,6 +389,11 @@ class AppStrings {
       'queued': 'Inasubiri kupakuliwa',
       'openOffline': 'Fungua faili bila intaneti',
       'openOfflineFailed': 'Hakuna programu iliyoweza kufungua faili hili.',
+      'explorePreview': 'Tazama onyesho la ndani',
+      'previewMode': 'Hali ya onyesho la ndani',
+      'previewDescription': 'Maudhui ni ya mfano tu. Kuingia, kupakia na kupakua kumezimwa; hakuna data inayotumwa kwa seva.',
+      'previewUploadsDisabled': 'Upakiaji umezimwa kwenye onyesho la ndani. Unganisha Supabase na Worker ya hifadhi ili kuchapisha nyenzo.',
+      'previewDownloadsDisabled': 'Upakuaji umezimwa kwenye onyesho la ndani. Faili hii ya mfano ina taarifa tu.',
     },
   };
 }

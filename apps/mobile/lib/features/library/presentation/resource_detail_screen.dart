@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/error/app_failure.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../downloads/application/download_queue.dart';
@@ -169,7 +170,13 @@ class _ResourceFileCard extends ConsumerWidget {
                   '${file.fileFormat?.toUpperCase() ?? file.detectedMimeType ?? ''} · ${file.sizeBytes ~/ 1024} KB',
                 ),
                 const SizedBox(height: 12),
-                if (availableOffline)
+                if (AppConfig.isPreviewMode)
+                  OutlinedButton.icon(
+                    onPressed: null,
+                    icon: const Icon(Icons.visibility_outlined),
+                    label: Text(strings.previewDownloadsDisabled),
+                  )
+                else if (availableOffline)
                   FilledButton.tonalIcon(
                     onPressed: null,
                     icon: const Icon(Icons.offline_pin_outlined),

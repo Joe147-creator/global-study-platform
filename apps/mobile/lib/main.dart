@@ -11,7 +11,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   AppLogger.record(AppLogEvent.applicationStarted);
 
-  if (AppConfig.isSupabaseConfigured) {
+  if (!AppConfig.isPreviewMode && AppConfig.isSupabaseConfigured) {
     await Supabase.initialize(
       url: AppConfig.supabaseUrl,
       publishableKey: AppConfig.supabaseAnonKey,

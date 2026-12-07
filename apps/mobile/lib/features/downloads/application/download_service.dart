@@ -15,7 +15,9 @@ import '../../../core/error/app_failure.dart';
 import '../../library/domain/study_resource.dart';
 
 final downloadServiceProvider = Provider<DownloadService>((ref) {
-  if (!AppConfig.isStorageConfigured || !AppConfig.isSupabaseConfigured) {
+  if (AppConfig.isPreviewMode ||
+      !AppConfig.isStorageConfigured ||
+      !AppConfig.isSupabaseConfigured) {
     throw const AppFailure(AppFailureCode.configurationMissing);
   }
   return DownloadService(

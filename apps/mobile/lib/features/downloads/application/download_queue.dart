@@ -34,7 +34,9 @@ class DownloadJob {
 
 final downloadQueueProvider = Provider<DownloadQueue>((ref) {
   final service =
-      AppConfig.isStorageConfigured && AppConfig.isSupabaseConfigured
+      !AppConfig.isPreviewMode &&
+          AppConfig.isStorageConfigured &&
+          AppConfig.isSupabaseConfigured
       ? ref.watch(downloadServiceProvider)
       : null;
   final queue = DownloadQueue(service);

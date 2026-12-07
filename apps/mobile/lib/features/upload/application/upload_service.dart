@@ -8,7 +8,9 @@ import '../../../core/config/app_config.dart';
 import '../../../core/error/app_failure.dart';
 
 final uploadServiceProvider = Provider<UploadService>((ref) {
-  if (!AppConfig.isStorageConfigured || !AppConfig.isSupabaseConfigured) {
+  if (AppConfig.isPreviewMode ||
+      !AppConfig.isStorageConfigured ||
+      !AppConfig.isSupabaseConfigured) {
     throw const AppFailure(AppFailureCode.configurationMissing);
   }
   return UploadService(

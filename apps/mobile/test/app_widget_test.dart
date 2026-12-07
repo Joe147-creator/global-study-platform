@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:global_study_platform/app.dart';
+import 'package:global_study_platform/core/config/app_config.dart';
 import 'package:global_study_platform/features/auth/application/auth_controller.dart';
 import 'package:global_study_platform/features/auth/domain/app_user.dart';
 import 'package:global_study_platform/features/home/presentation/offline_status_indicator.dart';
@@ -46,7 +47,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Learning without limits'), findsOneWidget);
-    expect(find.text('Get started'), findsOneWidget);
+    expect(
+      find.text(
+        AppConfig.isPreviewMode ? 'Explore local preview' : 'Get started',
+      ),
+      findsOneWidget,
+    );
 
     await repository.dispose();
   });

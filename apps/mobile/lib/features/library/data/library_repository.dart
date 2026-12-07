@@ -18,6 +18,13 @@ enum TaxonomyType {
   final String table;
 }
 
+abstract interface class LibraryDataSource {
+  Future<List<StudyResource>> search(LibraryQuery query);
+  Future<StudyResource?> getResource(String id);
+  Future<List<TaxonomyOption>> loadOptions(TaxonomyType type);
+  Future<List<StudyResource>> loadRelated(StudyResource resource);
+}
+
 class TaxonomyOption {
   const TaxonomyOption({required this.id, required this.name});
 
@@ -30,11 +37,12 @@ class TaxonomyOption {
   );
 }
 
-class LibraryRepository {
+class LibraryRepository implements LibraryDataSource {
   const LibraryRepository(this._client);
 
   final SupabaseClient _client;
 
+  @override
   Future<List<StudyResource>> search(LibraryQuery query) async {
     var request = _client
         .from('public_library_index')
@@ -64,6 +72,7 @@ class LibraryRepository {
     return rows.map(StudyResource.fromIndexJson).toList(growable: false);
   }
 
+  @override
   Future<StudyResource?> getResource(String id) async {
     final rows = await _client
         .from('resources')
@@ -84,6 +93,7 @@ class LibraryRepository {
     return StudyResource.fromDetailJson(detail);
   }
 
+  @override
   Future<List<TaxonomyOption>> loadOptions(TaxonomyType type) async {
     final rows = await _client
         .from(type.table)
@@ -93,6 +103,7 @@ class LibraryRepository {
     return rows.map(TaxonomyOption.fromJson).toList(growable: false);
   }
 
+  @override
   Future<List<StudyResource>> loadRelated(StudyResource resource) {
     final filter = resource.subjectId != null
         ? LibraryFilters(subjectId: resource.subjectId)
