@@ -5228,6 +5228,717 @@ class LocalStudyProgressCompanion
   }
 }
 
+class $LocalResourceReportsTable extends LocalResourceReports
+    with TableInfo<$LocalResourceReportsTable, LocalResourceReport> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalResourceReportsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resourceIdMeta = const VerificationMeta(
+    'resourceId',
+  );
+  @override
+  late final GeneratedColumn<String> resourceId = GeneratedColumn<String>(
+    'resource_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _detailsMeta = const VerificationMeta(
+    'details',
+  );
+  @override
+  late final GeneratedColumn<String> details = GeneratedColumn<String>(
+    'details',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pending'),
+  );
+  static const VerificationMeta _serverStatusMeta = const VerificationMeta(
+    'serverStatus',
+  );
+  @override
+  late final GeneratedColumn<String> serverStatus = GeneratedColumn<String>(
+    'server_status',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _retryCountMeta = const VerificationMeta(
+    'retryCount',
+  );
+  @override
+  late final GeneratedColumn<int> retryCount = GeneratedColumn<int>(
+    'retry_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lastErrorMeta = const VerificationMeta(
+    'lastError',
+  );
+  @override
+  late final GeneratedColumn<String> lastError = GeneratedColumn<String>(
+    'last_error',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _submittedAtMeta = const VerificationMeta(
+    'submittedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> submittedAt = GeneratedColumn<DateTime>(
+    'submitted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    userId,
+    resourceId,
+    reason,
+    details,
+    state,
+    serverStatus,
+    retryCount,
+    lastError,
+    createdAt,
+    updatedAt,
+    submittedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_resource_reports';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalResourceReport> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('resource_id')) {
+      context.handle(
+        _resourceIdMeta,
+        resourceId.isAcceptableOrUnknown(data['resource_id']!, _resourceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_resourceIdMeta);
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_reasonMeta);
+    }
+    if (data.containsKey('details')) {
+      context.handle(
+        _detailsMeta,
+        details.isAcceptableOrUnknown(data['details']!, _detailsMeta),
+      );
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    }
+    if (data.containsKey('server_status')) {
+      context.handle(
+        _serverStatusMeta,
+        serverStatus.isAcceptableOrUnknown(
+          data['server_status']!,
+          _serverStatusMeta,
+        ),
+      );
+    }
+    if (data.containsKey('retry_count')) {
+      context.handle(
+        _retryCountMeta,
+        retryCount.isAcceptableOrUnknown(data['retry_count']!, _retryCountMeta),
+      );
+    }
+    if (data.containsKey('last_error')) {
+      context.handle(
+        _lastErrorMeta,
+        lastError.isAcceptableOrUnknown(data['last_error']!, _lastErrorMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('submitted_at')) {
+      context.handle(
+        _submittedAtMeta,
+        submittedAt.isAcceptableOrUnknown(
+          data['submitted_at']!,
+          _submittedAtMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalResourceReport map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalResourceReport(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      resourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}resource_id'],
+      )!,
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      )!,
+      details: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}details'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      serverStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}server_status'],
+      ),
+      retryCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}retry_count'],
+      )!,
+      lastError: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_error'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      submittedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}submitted_at'],
+      ),
+    );
+  }
+
+  @override
+  $LocalResourceReportsTable createAlias(String alias) {
+    return $LocalResourceReportsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalResourceReport extends DataClass
+    implements Insertable<LocalResourceReport> {
+  final String id;
+  final String userId;
+  final String resourceId;
+  final String reason;
+  final String details;
+  final String state;
+  final String? serverStatus;
+  final int retryCount;
+  final String? lastError;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? submittedAt;
+  const LocalResourceReport({
+    required this.id,
+    required this.userId,
+    required this.resourceId,
+    required this.reason,
+    required this.details,
+    required this.state,
+    this.serverStatus,
+    required this.retryCount,
+    this.lastError,
+    required this.createdAt,
+    required this.updatedAt,
+    this.submittedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['user_id'] = Variable<String>(userId);
+    map['resource_id'] = Variable<String>(resourceId);
+    map['reason'] = Variable<String>(reason);
+    map['details'] = Variable<String>(details);
+    map['state'] = Variable<String>(state);
+    if (!nullToAbsent || serverStatus != null) {
+      map['server_status'] = Variable<String>(serverStatus);
+    }
+    map['retry_count'] = Variable<int>(retryCount);
+    if (!nullToAbsent || lastError != null) {
+      map['last_error'] = Variable<String>(lastError);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || submittedAt != null) {
+      map['submitted_at'] = Variable<DateTime>(submittedAt);
+    }
+    return map;
+  }
+
+  LocalResourceReportsCompanion toCompanion(bool nullToAbsent) {
+    return LocalResourceReportsCompanion(
+      id: Value(id),
+      userId: Value(userId),
+      resourceId: Value(resourceId),
+      reason: Value(reason),
+      details: Value(details),
+      state: Value(state),
+      serverStatus: serverStatus == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serverStatus),
+      retryCount: Value(retryCount),
+      lastError: lastError == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastError),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      submittedAt: submittedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(submittedAt),
+    );
+  }
+
+  factory LocalResourceReport.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalResourceReport(
+      id: serializer.fromJson<String>(json['id']),
+      userId: serializer.fromJson<String>(json['userId']),
+      resourceId: serializer.fromJson<String>(json['resourceId']),
+      reason: serializer.fromJson<String>(json['reason']),
+      details: serializer.fromJson<String>(json['details']),
+      state: serializer.fromJson<String>(json['state']),
+      serverStatus: serializer.fromJson<String?>(json['serverStatus']),
+      retryCount: serializer.fromJson<int>(json['retryCount']),
+      lastError: serializer.fromJson<String?>(json['lastError']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      submittedAt: serializer.fromJson<DateTime?>(json['submittedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'userId': serializer.toJson<String>(userId),
+      'resourceId': serializer.toJson<String>(resourceId),
+      'reason': serializer.toJson<String>(reason),
+      'details': serializer.toJson<String>(details),
+      'state': serializer.toJson<String>(state),
+      'serverStatus': serializer.toJson<String?>(serverStatus),
+      'retryCount': serializer.toJson<int>(retryCount),
+      'lastError': serializer.toJson<String?>(lastError),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'submittedAt': serializer.toJson<DateTime?>(submittedAt),
+    };
+  }
+
+  LocalResourceReport copyWith({
+    String? id,
+    String? userId,
+    String? resourceId,
+    String? reason,
+    String? details,
+    String? state,
+    Value<String?> serverStatus = const Value.absent(),
+    int? retryCount,
+    Value<String?> lastError = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> submittedAt = const Value.absent(),
+  }) => LocalResourceReport(
+    id: id ?? this.id,
+    userId: userId ?? this.userId,
+    resourceId: resourceId ?? this.resourceId,
+    reason: reason ?? this.reason,
+    details: details ?? this.details,
+    state: state ?? this.state,
+    serverStatus: serverStatus.present ? serverStatus.value : this.serverStatus,
+    retryCount: retryCount ?? this.retryCount,
+    lastError: lastError.present ? lastError.value : this.lastError,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    submittedAt: submittedAt.present ? submittedAt.value : this.submittedAt,
+  );
+  LocalResourceReport copyWithCompanion(LocalResourceReportsCompanion data) {
+    return LocalResourceReport(
+      id: data.id.present ? data.id.value : this.id,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      resourceId: data.resourceId.present
+          ? data.resourceId.value
+          : this.resourceId,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      details: data.details.present ? data.details.value : this.details,
+      state: data.state.present ? data.state.value : this.state,
+      serverStatus: data.serverStatus.present
+          ? data.serverStatus.value
+          : this.serverStatus,
+      retryCount: data.retryCount.present
+          ? data.retryCount.value
+          : this.retryCount,
+      lastError: data.lastError.present ? data.lastError.value : this.lastError,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      submittedAt: data.submittedAt.present
+          ? data.submittedAt.value
+          : this.submittedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalResourceReport(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('resourceId: $resourceId, ')
+          ..write('reason: $reason, ')
+          ..write('details: $details, ')
+          ..write('state: $state, ')
+          ..write('serverStatus: $serverStatus, ')
+          ..write('retryCount: $retryCount, ')
+          ..write('lastError: $lastError, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('submittedAt: $submittedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    userId,
+    resourceId,
+    reason,
+    details,
+    state,
+    serverStatus,
+    retryCount,
+    lastError,
+    createdAt,
+    updatedAt,
+    submittedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalResourceReport &&
+          other.id == this.id &&
+          other.userId == this.userId &&
+          other.resourceId == this.resourceId &&
+          other.reason == this.reason &&
+          other.details == this.details &&
+          other.state == this.state &&
+          other.serverStatus == this.serverStatus &&
+          other.retryCount == this.retryCount &&
+          other.lastError == this.lastError &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.submittedAt == this.submittedAt);
+}
+
+class LocalResourceReportsCompanion
+    extends UpdateCompanion<LocalResourceReport> {
+  final Value<String> id;
+  final Value<String> userId;
+  final Value<String> resourceId;
+  final Value<String> reason;
+  final Value<String> details;
+  final Value<String> state;
+  final Value<String?> serverStatus;
+  final Value<int> retryCount;
+  final Value<String?> lastError;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> submittedAt;
+  final Value<int> rowid;
+  const LocalResourceReportsCompanion({
+    this.id = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.resourceId = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.details = const Value.absent(),
+    this.state = const Value.absent(),
+    this.serverStatus = const Value.absent(),
+    this.retryCount = const Value.absent(),
+    this.lastError = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.submittedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LocalResourceReportsCompanion.insert({
+    required String id,
+    required String userId,
+    required String resourceId,
+    required String reason,
+    this.details = const Value.absent(),
+    this.state = const Value.absent(),
+    this.serverStatus = const Value.absent(),
+    this.retryCount = const Value.absent(),
+    this.lastError = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.submittedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       userId = Value(userId),
+       resourceId = Value(resourceId),
+       reason = Value(reason),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<LocalResourceReport> custom({
+    Expression<String>? id,
+    Expression<String>? userId,
+    Expression<String>? resourceId,
+    Expression<String>? reason,
+    Expression<String>? details,
+    Expression<String>? state,
+    Expression<String>? serverStatus,
+    Expression<int>? retryCount,
+    Expression<String>? lastError,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? submittedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (userId != null) 'user_id': userId,
+      if (resourceId != null) 'resource_id': resourceId,
+      if (reason != null) 'reason': reason,
+      if (details != null) 'details': details,
+      if (state != null) 'state': state,
+      if (serverStatus != null) 'server_status': serverStatus,
+      if (retryCount != null) 'retry_count': retryCount,
+      if (lastError != null) 'last_error': lastError,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (submittedAt != null) 'submitted_at': submittedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LocalResourceReportsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? userId,
+    Value<String>? resourceId,
+    Value<String>? reason,
+    Value<String>? details,
+    Value<String>? state,
+    Value<String?>? serverStatus,
+    Value<int>? retryCount,
+    Value<String?>? lastError,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? submittedAt,
+    Value<int>? rowid,
+  }) {
+    return LocalResourceReportsCompanion(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      resourceId: resourceId ?? this.resourceId,
+      reason: reason ?? this.reason,
+      details: details ?? this.details,
+      state: state ?? this.state,
+      serverStatus: serverStatus ?? this.serverStatus,
+      retryCount: retryCount ?? this.retryCount,
+      lastError: lastError ?? this.lastError,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      submittedAt: submittedAt ?? this.submittedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (resourceId.present) {
+      map['resource_id'] = Variable<String>(resourceId.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (details.present) {
+      map['details'] = Variable<String>(details.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (serverStatus.present) {
+      map['server_status'] = Variable<String>(serverStatus.value);
+    }
+    if (retryCount.present) {
+      map['retry_count'] = Variable<int>(retryCount.value);
+    }
+    if (lastError.present) {
+      map['last_error'] = Variable<String>(lastError.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (submittedAt.present) {
+      map['submitted_at'] = Variable<DateTime>(submittedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalResourceReportsCompanion(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('resourceId: $resourceId, ')
+          ..write('reason: $reason, ')
+          ..write('details: $details, ')
+          ..write('state: $state, ')
+          ..write('serverStatus: $serverStatus, ')
+          ..write('retryCount: $retryCount, ')
+          ..write('lastError: $lastError, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('submittedAt: $submittedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $SyncOutboxTable extends SyncOutbox
     with TableInfo<$SyncOutboxTable, SyncOutboxRow> {
   @override
@@ -6825,6 +7536,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $LocalStudyProgressTable localStudyProgress =
       $LocalStudyProgressTable(this);
+  late final $LocalResourceReportsTable localResourceReports =
+      $LocalResourceReportsTable(this);
   late final $SyncOutboxTable syncOutbox = $SyncOutboxTable(this);
   late final $SyncConflictsTable syncConflicts = $SyncConflictsTable(this);
   late final $SyncCursorsTable syncCursors = $SyncCursorsTable(this);
@@ -6864,6 +7577,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'local_study_progress_owner_resource_idx',
     'CREATE INDEX local_study_progress_owner_resource_idx ON local_study_progress (owner_id, resource_id)',
   );
+  late final Index localResourceReportsOwnerStateIdx = Index(
+    'local_resource_reports_owner_state_idx',
+    'CREATE INDEX local_resource_reports_owner_state_idx ON local_resource_reports (user_id, state, created_at)',
+  );
   late final Index syncOutboxReadyIdx = Index(
     'sync_outbox_ready_idx',
     'CREATE INDEX sync_outbox_ready_idx ON sync_outbox (state, next_attempt_at, created_at)',
@@ -6885,6 +7602,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     localBookmarks,
     localHighlights,
     localStudyProgress,
+    localResourceReports,
     syncOutbox,
     syncConflicts,
     syncCursors,
@@ -6897,6 +7615,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     localHighlightsOwnerResourceIdx,
     localStudyProgressOwnerUpdatedIdx,
     localStudyProgressOwnerResourceIdx,
+    localResourceReportsOwnerStateIdx,
     syncOutboxReadyIdx,
     syncConflictsOwnerEntityIdx,
   ];
@@ -9577,6 +10296,374 @@ typedef $$LocalStudyProgressTableProcessedTableManager =
       LocalStudyProgressData,
       PrefetchHooks Function()
     >;
+typedef $$LocalResourceReportsTableCreateCompanionBuilder =
+    LocalResourceReportsCompanion Function({
+      required String id,
+      required String userId,
+      required String resourceId,
+      required String reason,
+      Value<String> details,
+      Value<String> state,
+      Value<String?> serverStatus,
+      Value<int> retryCount,
+      Value<String?> lastError,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> submittedAt,
+      Value<int> rowid,
+    });
+typedef $$LocalResourceReportsTableUpdateCompanionBuilder =
+    LocalResourceReportsCompanion Function({
+      Value<String> id,
+      Value<String> userId,
+      Value<String> resourceId,
+      Value<String> reason,
+      Value<String> details,
+      Value<String> state,
+      Value<String?> serverStatus,
+      Value<int> retryCount,
+      Value<String?> lastError,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> submittedAt,
+      Value<int> rowid,
+    });
+
+class $$LocalResourceReportsTableFilterComposer
+    extends Composer<_$AppDatabase, $LocalResourceReportsTable> {
+  $$LocalResourceReportsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get resourceId => $composableBuilder(
+    column: $table.resourceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get details => $composableBuilder(
+    column: $table.details,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get serverStatus => $composableBuilder(
+    column: $table.serverStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get retryCount => $composableBuilder(
+    column: $table.retryCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastError => $composableBuilder(
+    column: $table.lastError,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get submittedAt => $composableBuilder(
+    column: $table.submittedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalResourceReportsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LocalResourceReportsTable> {
+  $$LocalResourceReportsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get resourceId => $composableBuilder(
+    column: $table.resourceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get details => $composableBuilder(
+    column: $table.details,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get serverStatus => $composableBuilder(
+    column: $table.serverStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get retryCount => $composableBuilder(
+    column: $table.retryCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastError => $composableBuilder(
+    column: $table.lastError,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get submittedAt => $composableBuilder(
+    column: $table.submittedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalResourceReportsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LocalResourceReportsTable> {
+  $$LocalResourceReportsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get resourceId => $composableBuilder(
+    column: $table.resourceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get details =>
+      $composableBuilder(column: $table.details, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get serverStatus => $composableBuilder(
+    column: $table.serverStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get retryCount => $composableBuilder(
+    column: $table.retryCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastError =>
+      $composableBuilder(column: $table.lastError, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get submittedAt => $composableBuilder(
+    column: $table.submittedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$LocalResourceReportsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LocalResourceReportsTable,
+          LocalResourceReport,
+          $$LocalResourceReportsTableFilterComposer,
+          $$LocalResourceReportsTableOrderingComposer,
+          $$LocalResourceReportsTableAnnotationComposer,
+          $$LocalResourceReportsTableCreateCompanionBuilder,
+          $$LocalResourceReportsTableUpdateCompanionBuilder,
+          (
+            LocalResourceReport,
+            BaseReferences<
+              _$AppDatabase,
+              $LocalResourceReportsTable,
+              LocalResourceReport
+            >,
+          ),
+          LocalResourceReport,
+          PrefetchHooks Function()
+        > {
+  $$LocalResourceReportsTableTableManager(
+    _$AppDatabase db,
+    $LocalResourceReportsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalResourceReportsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalResourceReportsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$LocalResourceReportsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> userId = const Value.absent(),
+                Value<String> resourceId = const Value.absent(),
+                Value<String> reason = const Value.absent(),
+                Value<String> details = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String?> serverStatus = const Value.absent(),
+                Value<int> retryCount = const Value.absent(),
+                Value<String?> lastError = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> submittedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalResourceReportsCompanion(
+                id: id,
+                userId: userId,
+                resourceId: resourceId,
+                reason: reason,
+                details: details,
+                state: state,
+                serverStatus: serverStatus,
+                retryCount: retryCount,
+                lastError: lastError,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                submittedAt: submittedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String userId,
+                required String resourceId,
+                required String reason,
+                Value<String> details = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String?> serverStatus = const Value.absent(),
+                Value<int> retryCount = const Value.absent(),
+                Value<String?> lastError = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> submittedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalResourceReportsCompanion.insert(
+                id: id,
+                userId: userId,
+                resourceId: resourceId,
+                reason: reason,
+                details: details,
+                state: state,
+                serverStatus: serverStatus,
+                retryCount: retryCount,
+                lastError: lastError,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                submittedAt: submittedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LocalResourceReportsTable, LocalResourceReport>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LocalResourceReportsTable,
+                    LocalResourceReport
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalResourceReportsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LocalResourceReportsTable,
+      LocalResourceReport,
+      $$LocalResourceReportsTableFilterComposer,
+      $$LocalResourceReportsTableOrderingComposer,
+      $$LocalResourceReportsTableAnnotationComposer,
+      $$LocalResourceReportsTableCreateCompanionBuilder,
+      $$LocalResourceReportsTableUpdateCompanionBuilder,
+      (
+        LocalResourceReport,
+        BaseReferences<
+          _$AppDatabase,
+          $LocalResourceReportsTable,
+          LocalResourceReport
+        >,
+      ),
+      LocalResourceReport,
+      PrefetchHooks Function()
+    >;
 typedef $$SyncOutboxTableCreateCompanionBuilder = SyncOutboxCompanion Function({
   required String id,
   required String entityType,
@@ -10419,6 +11506,8 @@ class $AppDatabaseManager {
       $$LocalHighlightsTableTableManager(_db, _db.localHighlights);
   $$LocalStudyProgressTableTableManager get localStudyProgress =>
       $$LocalStudyProgressTableTableManager(_db, _db.localStudyProgress);
+  $$LocalResourceReportsTableTableManager get localResourceReports =>
+      $$LocalResourceReportsTableTableManager(_db, _db.localResourceReports);
   $$SyncOutboxTableTableManager get syncOutbox =>
       $$SyncOutboxTableTableManager(_db, _db.syncOutbox);
   $$SyncConflictsTableTableManager get syncConflicts =>

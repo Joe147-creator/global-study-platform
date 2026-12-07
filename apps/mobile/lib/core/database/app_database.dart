@@ -181,6 +181,28 @@ class LocalStudyProgress extends Table {
 }
 
 @TableIndex(
+  name: 'local_resource_reports_owner_state_idx',
+  columns: {#userId, #state, #createdAt},
+)
+class LocalResourceReports extends Table {
+  TextColumn get id => text()();
+  TextColumn get userId => text()();
+  TextColumn get resourceId => text()();
+  TextColumn get reason => text()();
+  TextColumn get details => text().withDefault(const Constant(''))();
+  TextColumn get state => text().withDefault(const Constant('pending'))();
+  TextColumn get serverStatus => text().nullable()();
+  IntColumn get retryCount => integer().withDefault(const Constant(0))();
+  TextColumn get lastError => text().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get submittedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+@TableIndex(
   name: 'sync_outbox_ready_idx',
   columns: {#state, #nextAttemptAt, #createdAt},
 )
@@ -244,6 +266,7 @@ class SyncCursors extends Table {
     LocalBookmarks,
     LocalHighlights,
     LocalStudyProgress,
+    LocalResourceReports,
     SyncOutbox,
     SyncConflicts,
     SyncCursors,
@@ -253,7 +276,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -271,6 +294,9 @@ class AppDatabase extends _$AppDatabase {
         await migrator.createTable(syncOutbox);
         await migrator.createTable(syncConflicts);
         await migrator.createTable(syncCursors);
+      }
+      if (from < 4) {
+        await migrator.createTable(localResourceReports);
       }
     },
   );

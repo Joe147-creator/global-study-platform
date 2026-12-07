@@ -67,7 +67,7 @@ class _UploadScreenState extends ConsumerState<UploadScreen> {
             constraints: const BoxConstraints(maxWidth: 760),
             child: Form(
               child: ListView(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(16),
                 children: [
                   if (AppConfig.isPreviewMode)
                     Card(
@@ -229,13 +229,17 @@ class _UploadScreenState extends ConsumerState<UploadScreen> {
                   ],
                   if (_message != null) ...[
                     const SizedBox(height: 16),
-                    Text(
-                      _message!,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: _submitted
-                            ? theme.colorScheme.primary
-                            : theme.colorScheme.error,
+                    Card(
+                      color: _submitted
+                          ? theme.colorScheme.primaryContainer
+                          : theme.colorScheme.errorContainer,
+                      child: ListTile(
+                        leading: Icon(
+                          _submitted
+                              ? Icons.check_circle_outline
+                              : Icons.error_outline,
+                        ),
+                        title: Text(_message!, textAlign: TextAlign.start),
                       ),
                     ),
                   ],

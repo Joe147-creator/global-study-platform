@@ -132,6 +132,15 @@ void main() {
     },
   );
 
+  test('pending outbox count is exposed to account controls', () async {
+    await repository.saveNote(
+      title: 'Pending note',
+      bodyMarkdown: 'Waiting for sync',
+    );
+
+    expect(await repository.watchPendingOutboxCount().first, 1);
+  });
+
   test('failed push increments retry count and can be retried', () async {
     final gateway = FakeWorkspaceSyncGateway()..failNextUpsert = true;
     final syncRepository = WorkspaceRepository(

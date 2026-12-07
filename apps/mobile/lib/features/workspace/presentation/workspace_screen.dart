@@ -23,11 +23,37 @@ class WorkspaceScreen extends ConsumerWidget {
     return repository.when(
       loading: () => Scaffold(
         appBar: AppBar(title: Text(strings.workspaceTitle)),
-        body: const Center(child: CircularProgressIndicator()),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const CircularProgressIndicator(),
+              const SizedBox(height: 12),
+              Text(strings.loading),
+            ],
+          ),
+        ),
       ),
       error: (_, _) => Scaffold(
         appBar: AppBar(title: Text(strings.workspaceTitle)),
-        body: Center(child: Text(strings.libraryLoadFailed)),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.storage_outlined, size: 40),
+                const SizedBox(height: 12),
+                Text(strings.libraryLoadFailed, textAlign: TextAlign.center),
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: () => ref.invalidate(workspaceRepositoryProvider),
+                  child: Text(strings.retry),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
       data: (workspace) => DefaultTabController(
         length: 5,

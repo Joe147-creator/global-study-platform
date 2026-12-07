@@ -193,6 +193,17 @@ class WorkspaceRepository {
     return query.watch();
   }
 
+  Stream<int> watchPendingOutboxCount() {
+    final query = _database.select(_database.syncOutbox)
+      ..where((operation) => operation.state.equals('pending'));
+    return query.watch().map((operations) => operations.length);
+  }
+
+  Stream<int> watchDownloadedFileCount() => _database
+      .select(_database.downloadedResources)
+      .watch()
+      .map((resources) => resources.length);
+
   Stream<List<SyncConflictRow>> watchConflicts() {
     final query = _database.select(_database.syncConflicts)
       ..where((conflict) => conflict.ownerId.equals(ownerId))

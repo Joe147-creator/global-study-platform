@@ -8,6 +8,7 @@ import '../../../core/error/app_failure.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../downloads/application/download_queue.dart';
 import '../../downloads/application/download_service.dart';
+import '../../moderation/presentation/report_resource_sheet.dart';
 import '../../workspace/application/workspace_providers.dart';
 import '../../workspace/data/workspace_repository.dart';
 import '../application/library_providers.dart';
@@ -199,6 +200,7 @@ class _PersonalStudyActions extends ConsumerWidget {
                         icon: const Icon(Icons.note_add_outlined),
                         label: Text(strings.createNote),
                       ),
+                      ReportResourceButton(resourceId: resource.id),
                     ],
                   ),
                   if (bookmarkSnapshot.hasError)

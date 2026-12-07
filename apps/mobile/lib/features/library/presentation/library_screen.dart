@@ -111,11 +111,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                  child: Row(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 10,
+                    runSpacing: 8,
                     children: [
                       Text('${strings.sort}:'),
-                      const SizedBox(width: 10),
                       SegmentedButton<LibrarySort>(
                         segments: [
                           ButtonSegment(
@@ -161,7 +164,25 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     ),
                     data: (resources) {
                       if (resources.isEmpty) {
-                        return Center(child: Text(strings.noResults));
+                        return Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.search_off_rounded,
+                                  size: 40,
+                                ),
+                                const SizedBox(height: 12),
+                                Text(
+                                  strings.noResults,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
                       }
                       final allResources = [
                         ...resources,

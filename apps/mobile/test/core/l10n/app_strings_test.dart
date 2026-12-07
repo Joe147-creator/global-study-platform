@@ -16,6 +16,14 @@ void main() {
     expect(swahili.queued, 'Inasubiri kupakuliwa');
     expect(english.workspaceTitle, 'Personal study workspace');
     expect(swahili.workspaceTitle, 'Nafasi binafsi ya masomo');
+    expect(english.accountAndSync, 'Account & sync');
+    expect(swahili.accountAndSync, 'Akaunti na usawazishaji');
+    expect(english.reportResource, 'Report resource');
+    expect(swahili.reportResource, 'Ripoti nyenzo');
+    expect(english.reportReasonRequired, 'Choose a reason to continue.');
+    expect(swahili.reportReasonRequired, 'Chagua sababu ili kuendelea.');
+    expect(english.syncNow, 'Sync now');
+    expect(swahili.syncNow, 'Sawazisha sasa');
     expect(english.syncOffline, 'Offline; changes are saved on this device');
     expect(
       swahili.syncOffline,

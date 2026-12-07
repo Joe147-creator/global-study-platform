@@ -47,6 +47,44 @@ class AppStrings {
   String get saveChanges => _text('saveChanges');
   String get changesSaved => _text('changesSaved');
   String get signOut => _text('signOut');
+  String get accountAndSync => _text('accountAndSync');
+  String get signedInAccount => _text('signedInAccount');
+  String get previewAccount => _text('previewAccount');
+  String get guestAccount => _text('guestAccount');
+  String get previewAccountExplanation => _text('previewAccountExplanation');
+  String get guestAccountExplanation => _text('guestAccountExplanation');
+  String get signOutConfirmation => _text('signOutConfirmation');
+  String get signOutDescription => _text('signOutDescription');
+  String get profilePreviewReadOnly => _text('profilePreviewReadOnly');
+  String get syncStatusLabel => _text('syncStatusLabel');
+  String get pendingOutboxCount => _text('pendingOutboxCount');
+  String get pendingReportsCount => _text('pendingReportsCount');
+  String get localStorageOverview => _text('localStorageOverview');
+  String get cachedResourceCount => _text('cachedResourceCount');
+  String get downloadedFileCount => _text('downloadedFileCount');
+  String get syncNow => _text('syncNow');
+  String get retryFailed => _text('retryFailed');
+  String get syncUnavailable => _text('syncUnavailable');
+  String get syncActionComplete => _text('syncActionComplete');
+  String get appInfo => _text('appInfo');
+  String get reportResource => _text('reportResource');
+  String get reportResourceDescription => _text('reportResourceDescription');
+  String get reportReason => _text('reportReason');
+  String get reportReasonRequired => _text('reportReasonRequired');
+  String get reportReasonInaccurate => _text('reportReasonInaccurate');
+  String get reportReasonCopyright => _text('reportReasonCopyright');
+  String get reportReasonInappropriate => _text('reportReasonInappropriate');
+  String get reportReasonPrivacy => _text('reportReasonPrivacy');
+  String get reportReasonOther => _text('reportReasonOther');
+  String get reportDetails => _text('reportDetails');
+  String get reportDetailsHint => _text('reportDetailsHint');
+  String get submitReport => _text('submitReport');
+  String get reportSubmitted => _text('reportSubmitted');
+  String get reportQueuedOffline => _text('reportQueuedOffline');
+  String get previewReportNotSent => _text('previewReportNotSent');
+  String get reportSignInRequired => _text('reportSignInRequired');
+  String get reportDetailsTooLong => _text('reportDetailsTooLong');
+  String get cancel => _text('cancel');
   String get emptyHomeTitle => _text('emptyHomeTitle');
   String get emptyHomeBody => _text('emptyHomeBody');
   String get loading => _text('loading');
@@ -219,6 +257,51 @@ class AppStrings {
       'saveChanges': 'Save changes',
       'changesSaved': 'Your preferences were saved.',
       'signOut': 'Sign out',
+      'accountAndSync': 'Account & sync',
+      'signedInAccount': 'Signed-in account',
+      'previewAccount': 'Local preview account',
+      'guestAccount': 'Guest',
+      'previewAccountExplanation':
+          'PREVIEW_MODE=true is enabled. Sample content and study notes stay on this device; no account or backend requests are used.',
+      'guestAccountExplanation':
+          'Sign in to sync your study workspace and submit content reports.',
+      'signOutConfirmation': 'Sign out of Global Study?',
+      'signOutDescription':
+          'Offline files and study notes will remain on this device.',
+      'profilePreviewReadOnly': 'Profile editing is unavailable in local preview.',
+      'syncStatusLabel': 'Sync status',
+      'pendingOutboxCount': 'Changes waiting to sync',
+      'pendingReportsCount': 'Reports waiting to submit',
+      'localStorageOverview': 'Local offline storage',
+      'cachedResourceCount': 'Saved resource details',
+      'downloadedFileCount': 'Downloaded files',
+      'syncNow': 'Sync now',
+      'retryFailed': 'Retry failed items',
+      'syncUnavailable':
+          'Connect and sign in to a configured Supabase project to sync.',
+      'syncActionComplete': 'Sync check finished.',
+      'appInfo': 'Study and share learning resources around the world.',
+      'reportResource': 'Report resource',
+      'reportResourceDescription':
+          'Tell us what should be reviewed. Reports are private to you and the moderation team.',
+      'reportReason': 'Reason for report',
+      'reportReasonRequired': 'Choose a reason to continue.',
+      'reportReasonInaccurate': 'Incorrect or misleading information',
+      'reportReasonCopyright': 'Copyright or permission concern',
+      'reportReasonInappropriate': 'Inappropriate or harmful content',
+      'reportReasonPrivacy': 'Personal information or privacy concern',
+      'reportReasonOther': 'Other concern',
+      'reportDetails': 'Additional details',
+      'reportDetailsHint': 'Optional. Do not include sensitive personal information.',
+      'submitReport': 'Submit report',
+      'reportSubmitted': 'Thank you. Your report was submitted for review.',
+      'reportQueuedOffline':
+          'Your report is saved on this device and will retry when you sync.',
+      'previewReportNotSent':
+          'Reports are not submitted in preview mode. Sign in with a configured backend to send one.',
+      'reportSignInRequired': 'Sign in to submit a resource report.',
+      'reportDetailsTooLong': 'Details must be 2000 characters or fewer.',
+      'cancel': 'Cancel',
       'emptyHomeTitle': 'Your learning space is ready',
       'emptyHomeBody': 'Sign in to see your profile and saved study materials.',
       'loading': 'Loading your learning space…',
@@ -398,6 +481,51 @@ class AppStrings {
       'saveChanges': 'Hifadhi mabadiliko',
       'changesSaved': 'Mapendeleo yako yamehifadhiwa.',
       'signOut': 'Toka',
+      'accountAndSync': 'Akaunti na usawazishaji',
+      'signedInAccount': 'Akaunti iliyoingia',
+      'previewAccount': 'Akaunti ya mwonekano wa majaribio',
+      'guestAccount': 'Mgeni',
+      'previewAccountExplanation':
+          'PREVIEW_MODE=true imewashwa. Maudhui ya mfano na madokezo yatabaki kwenye kifaa hiki; akaunti au maombi ya seva hayatatumika.',
+      'guestAccountExplanation':
+          'Ingia ili kusawazisha nafasi yako ya masomo na kutuma ripoti za maudhui.',
+      'signOutConfirmation': 'Utoke kwenye Global Study?',
+      'signOutDescription':
+          'Faili na madokezo yaliyohifadhiwa kwenye kifaa hiki yatabaki.',
+      'profilePreviewReadOnly': 'Wasifu hauwezi kuhaririwa kwenye mwonekano wa majaribio.',
+      'syncStatusLabel': 'Hali ya usawazishaji',
+      'pendingOutboxCount': 'Mabadiliko yanayosubiri kusawazishwa',
+      'pendingReportsCount': 'Ripoti zinazosubiri kutumwa',
+      'localStorageOverview': 'Hifadhi ya kifaa bila intaneti',
+      'cachedResourceCount': 'Maelezo ya nyenzo zilizohifadhiwa',
+      'downloadedFileCount': 'Faili zilizopakuliwa',
+      'syncNow': 'Sawazisha sasa',
+      'retryFailed': 'Jaribu tena vilivyoshindwa',
+      'syncUnavailable':
+          'Unganisha na uingie kwenye mradi wa Supabase ili kusawazisha.',
+      'syncActionComplete': 'Ukaguzi wa usawazishaji umekamilika.',
+      'appInfo': 'Jifunze na ushiriki nyenzo za elimu duniani kote.',
+      'reportResource': 'Ripoti nyenzo',
+      'reportResourceDescription':
+          'Eleza jambo linalohitaji kukaguliwa. Ripoti ni ya faragha kwako na timu ya usimamizi.',
+      'reportReason': 'Sababu ya ripoti',
+      'reportReasonRequired': 'Chagua sababu ili kuendelea.',
+      'reportReasonInaccurate': 'Taarifa zisizo sahihi au zinazopotosha',
+      'reportReasonCopyright': 'Wasiwasi wa hakimiliki au ruhusa',
+      'reportReasonInappropriate': 'Maudhui yasiyofaa au yenye madhara',
+      'reportReasonPrivacy': 'Wasiwasi wa taarifa binafsi au faragha',
+      'reportReasonOther': 'Wasiwasi mwingine',
+      'reportDetails': 'Maelezo ya ziada',
+      'reportDetailsHint': 'Si lazima. Usijumuishe taarifa binafsi nyeti.',
+      'submitReport': 'Tuma ripoti',
+      'reportSubmitted': 'Asante. Ripoti yako imetumwa ikaguliwe.',
+      'reportQueuedOffline':
+          'Ripoti yako imehifadhiwa kwenye kifaa na itajaribiwa tena ukisawazisha.',
+      'previewReportNotSent':
+          'Ripoti hazitumwi kwenye mwonekano wa majaribio. Ingia kwenye seva iliyosanidiwa ili kuituma.',
+      'reportSignInRequired': 'Ingia ili kutuma ripoti ya nyenzo.',
+      'reportDetailsTooLong': 'Maelezo yasizidi herufi 2000.',
+      'cancel': 'Ghairi',
       'emptyHomeTitle': 'Nafasi yako ya kujifunzia iko tayari',
       'emptyHomeBody': 'Ingia kuona wasifu wako na nyenzo ulizohifadhi.',
       'loading': 'Inapakia nafasi yako ya kujifunzia…',
